@@ -1,6 +1,8 @@
 package isel.leic.tds.checkers.model
 
-const val BOARD_DIM = 8
+import isel.leic.tds.checkers.model.Board.BOARD_DIM
+
+
 @JvmInline
 value class Row(val index: Int){
     init { //Range válido para o index

@@ -1,5 +1,6 @@
 package isel.leic.tds.checkers.model
 
+import isel.leic.tds.checkers.model.Board.BOARD_DIM
 
 class Square private constructor(val index : Int){ //A partir de um índice permite Squares únicos
 

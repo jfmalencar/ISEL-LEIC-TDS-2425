@@ -1,5 +1,7 @@
 package isel.leic.tds.checkers.model
 
+import isel.leic.tds.checkers.model.Board.BOARD_DIM
+
 @JvmInline
 value class Column(val index: Int) {
     init { //Range válido para o index
