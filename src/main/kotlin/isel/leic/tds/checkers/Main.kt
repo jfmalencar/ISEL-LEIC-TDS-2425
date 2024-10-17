@@ -1,5 +1,7 @@
-package org.example.isel.leic.tds.checkers
+package isel.leic.tds.checkers
+import isel.leic.tds.checkers.model.*
+
 
 fun main() {
-    println("Hello World!")
+
 }
