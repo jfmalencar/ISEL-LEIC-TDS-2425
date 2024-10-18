@@ -20,18 +20,33 @@ class Piece(val type: PieceType, val color: PieceColor){
         }
 }
 
-fun Piece.canMove(board: Board, curSquare:Square, nextSquare: Square): Boolean {
-    val curRowIdx = curSquare.row.index
-    val curColIdx = curSquare.column.index
-    val nextRowIdx = nextSquare.row.index
-    val nextColIdx = nextSquare.column.index
-    if (nextSquare !in board.grid) return false
-    if (!nextSquare.black) return false
-    // Verificar se a peça pode mover-se para a frente
-    if (nextRowIdx - curRowIdx == 1)
-        // Verificar se a peça pode mover-se para a coluna adjacente
-        if (nextColIdx - curRowIdx == 1)
-            if (nextColIdx - curColIdx == 1 || nextColIdx - curColIdx == -1) return true
-    return false
+fun Piece.canMove(board: Map<Square, Piece?>, curSquare:Square, nextSquare: Square): Boolean {
+    val rowDiff = nextSquare.row.index - curSquare.row.index
+    if (rowDiff == 1) {
+        if (curSquare.column.index == 0) {
+            if (nextSquare.column.index == 1) {
+                if (board[nextSquare] == null) {
+                    return true
+                }
+            }
+        }
+        if (curSquare.column.index == 7) {
+            if (nextSquare.column.index == 6) {
+                if (board[nextSquare] == null) {
+                    return true
+                }
+            }
+        }
+
+
+        val colDiff = nextSquare.column.index - curSquare.column.index
+        if (rowDiff == 1) {
+            if (colDiff == 1 || colDiff == -1) {
+                if (board[nextSquare] == null) {
+                    return true
+                }
+            }
+        }
+    }
 }
 

@@ -2,6 +2,7 @@ package isel.leic.tds.checkers.model
 
 // Constante que representa a dimensão do tabuleiro
 const val BOARD_DIM = 8
+const val BOARD_CELLS = BOARD_DIM * BOARD_DIM
 
 class Board {
     val grid: Map<Square, Piece?> = mapOf()
