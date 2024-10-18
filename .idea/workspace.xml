@@ -4,14 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Update Column, Row and Square">
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Update Repository Project">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/.idea/gradle.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Board.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Board.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -93,29 +87,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Gradle.Build CheckersTerminal.executor": "Run",
-    "Gradle.Checkers [build].executor": "Run",
-    "Gradle.Checkers [init].executor": "Run",
-    "Gradle.TestColumn.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "master",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/ISEL/3_Semestre/TDS_-_Técnicas_de_Desenvolvimento_de_Software/Prática/Trabalhos/Checkers/CheckersTerminal/settings.gradle.kts",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.Build CheckersTerminal.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Checkers [build].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Checkers [init].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.TestColumn.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/ISEL/3_Semestre/TDS_-_Técnicas_de_Desenvolvimento_de_Software/Prática/Trabalhos/Checkers/CheckersTerminal/settings.gradle.kts&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\ISEL\3_Semestre\TDS_-_Técnicas_de_Desenvolvimento_de_Software\Prática\Trabalhos\Checkers" />
@@ -193,7 +187,8 @@
       <updated>1729266833411</updated>
       <workItem from="1729266834504" duration="1237000" />
       <workItem from="1729269183469" duration="3191000" />
-      <workItem from="1729288937286" duration="342000" />
+      <workItem from="1729288937286" duration="516000" />
+      <workItem from="1729289467630" duration="38000" />
     </task>
     <task id="LOCAL-00001" summary="Repository refactor">
       <option name="closed" value="true" />
@@ -235,7 +230,15 @@
       <option name="project" value="LOCAL" />
       <updated>1729270674603</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Update Repository Project">
+      <option name="closed" value="true" />
+      <created>1729289449543</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1729289449543</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -245,6 +248,7 @@
     <MESSAGE value="Repository refactor" />
     <MESSAGE value="Add README" />
     <MESSAGE value="Update Column, Row and Square" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update Column, Row and Square" />
+    <MESSAGE value="Update Repository Project" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update Repository Project" />
   </component>
 </project>
