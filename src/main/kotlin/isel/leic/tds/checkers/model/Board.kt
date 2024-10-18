@@ -1,17 +1,16 @@
-package isel.leic.tds.checkers.model.Board
-import isel.leic.tds.checkers.model.*
+package isel.leic.tds.checkers.model
 
-
+// Constante que representa a dimensão do tabuleiro
 const val BOARD_DIM = 8
 
 class Board {
-    val grid: MutableMap<Square, Piece?> = mutableMapOf()
+    val grid: Map<Square, Piece?> = mapOf()
 
     init {
         for (row in Row.values) {
             for (column in Column.values) {
                 val square = Square(row, column)
-                grid[square] = null
+                 = null
             }
         }
         startBoard()

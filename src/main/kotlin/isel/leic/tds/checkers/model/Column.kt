@@ -1,6 +1,5 @@
 package isel.leic.tds.checkers.model
 
-
 // Caractere inicial da coluna
 private const val FIRST_COLUMN_CHAR = 'a'
 // Intervalo de índices de colunas válidos

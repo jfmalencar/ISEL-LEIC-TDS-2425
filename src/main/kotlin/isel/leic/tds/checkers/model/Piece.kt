@@ -1,22 +1,26 @@
 package isel.leic.tds.checkers.model
 
 enum class PieceType {
-    MAN, KING,
+    PAWN, QUEEN,
 }
 enum class PieceColor {
     WHITE, BLACK,
 }
 
-class Piece(val type: PieceType, val color: PieceColor){
+const val WHITE = 'w'
+const val BLACK = 'b'
 
+class Piece(val type: PieceType, val color: PieceColor){
     val isKing: Boolean
-        get() = type == PieceType.KING
+        get() = type == PieceType.QUEEN
     val symbol:Char
         get() = when (color) {
-            PieceColor.WHITE -> if (type == PieceType.MAN) 'w' else 'W'
-            PieceColor.BLACK -> if (type == PieceType.MAN) 'b' else 'B'
+            PieceColor.WHITE -> if (type == PieceType.PAWN) WHITE else WHITE.uppercaseChar()
+            PieceColor.BLACK -> if (type == PieceType.PAWN) BLACK else BLACK.uppercaseChar()
         }
-
-
-    fun promote() = Piece (PieceType.KING, color)
 }
+
+fun Piece.canMove(board: Board, curSquare:Square, nextSquare: Square): Boolean {
+    val curIdx =
+}
+
