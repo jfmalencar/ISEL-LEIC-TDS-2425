@@ -1,0 +1,57 @@
+@startuml
+
+class Row {
+    index: Int
+    {abstract} digit: Char
+}
+
+class Column {
+    index: Int
+    {abstract} digit: Char
+}
+
+class Square {
+    index: Int
+}
+
+Square --> Row :row
+Square --> Column :col
+
+enum Player {
+    WHITE
+    BLACK
+    ....
+    symbol: Char
+}
+
+class Piece {
+    {abstract} canMove(...)
+    {abstract} canCapture(...)
+}
+
+class Pawn {
+
+}
+
+class King {
+
+}
+
+Piece <|-- Pawn
+Piece <|-- King
+Piece -> Player :player
+
+class Board {
+    ...
+}
+
+diamond diamond
+Board --> "*" diamond : places:Map
+diamond "key" -left-> Square
+diamond "value" --right---> Piece
+
+
+
+
+
+@enduml
