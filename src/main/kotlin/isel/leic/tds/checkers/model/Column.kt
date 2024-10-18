@@ -1,24 +1,39 @@
 package isel.leic.tds.checkers.model
 
-import isel.leic.tds.checkers.model.Board.BOARD_DIM
+
+// Caractere inicial da coluna
+private const val FIRST_COLUMN_CHAR = 'a'
+// Intervalo de índices de colunas válidos
+private val VALID_COLUMNS = 0 until BOARD_DIM
 
 @JvmInline
 value class Column(val index: Int) {
-    init { //Range válido para o index
-        require(index in 0 until BOARD_DIM) { "Invalid column index: $index" }
+    // Verifica se o índice da coluna é válido, caso contrário, lança uma exceção IllegalArgumentException
+    init {
+        require(index in VALID_COLUMNS) { "Invalid column index: $index" }
     }
-
-    val symbol: Char //Calcula o símbolo
-        get() = 'a' + index
+    // Símbolo da coluna
+    val symbol: Char
+        get() = FIRST_COLUMN_CHAR + index
 
     companion object {
-        //Todas as colunas válidas
+        /**
+         * Lista privada com todas as colunas válidas
+         * Implementada com backing field para não ser recalculada a cada chamada
+         */
+        private val cache = VALID_COLUMNS.map { Column(it) }
+        // Propriedade que devolve a lista de colunas válidas
         val values: List<Column>
-            get() = List(BOARD_DIM) { Column(it) }
+            get() = cache
+        // Função que devolve a coluna correspondente ao índice
+        operator fun invoke(index: Int): Column = cache[index]
     }
 }
-//Cria uma coluna a partir de um simbolo
+/**
+ * Função de extensão de Char que converte um caracter em uma coluna
+ * Se o caracter não for um índice válido, devolve null
+ */
 fun Char.toColumnOrNull(): Column? {
-    val index = this - 'a'
-    return if (index in 0 until BOARD_DIM) Column(index) else null
+    val index = this - FIRST_COLUMN_CHAR
+    return if (index in VALID_COLUMNS) Column(index) else null
 }
