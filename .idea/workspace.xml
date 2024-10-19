@@ -7,10 +7,6 @@
     <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Pawn canMove function added (Not Finished)">
       <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/Main.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/Main.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Board.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Board.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/ui/Layout.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/ui/Layout.kt" afterDir="false" />
     </list>
     <list id="8248b420-32a3-49d0-beed-bf98fbedf4ad" name="Changes by Castilho" comment="" />
     <option name="SHOW_DIALOG" value="false" />
@@ -105,6 +101,7 @@
     "Kotlin.MainKt.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "android.gradle.sync.needed": "true",
     "com.codeium.enabled": "true",
     "git-widget-placeholder": "master",
     "kotlin-language-version-configured": "true",
@@ -117,7 +114,7 @@
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
