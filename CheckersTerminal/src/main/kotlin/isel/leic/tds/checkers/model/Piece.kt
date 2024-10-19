@@ -60,5 +60,6 @@ fun Piece.canMove(board: Map<Square, Piece?>, curSquare:Square, nextSquare: Squa
             }
         }
     }
+    return false
 }
 

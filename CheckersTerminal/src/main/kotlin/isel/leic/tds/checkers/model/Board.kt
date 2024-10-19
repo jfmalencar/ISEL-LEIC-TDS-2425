@@ -4,14 +4,15 @@ package isel.leic.tds.checkers.model
 const val BOARD_DIM = 8
 const val BOARD_CELLS = BOARD_DIM * BOARD_DIM
 
-class Board private constructor(val size: Int = BOARD_DIM, val places: Map<Square, Piece?> = startBoard()) {
+class Board private constructor(val size: Int = BOARD_DIM, val places: Map<Square, Piece?> = startBoard(size)) {
 
 
     init {
-        startBoard()
+        startBoard(size)
     }
 
-    private fun startBoard(): Map<Square, Piece?> {
+    companion object {
+        fun startBoard(size: Int): Map<Square, Piece?> {
         val numPieces = when (BOARD_DIM) {
             4 -> 2
             6 -> 6
@@ -27,16 +28,19 @@ class Board private constructor(val size: Int = BOARD_DIM, val places: Map<Squar
 
         val rowsPerPlayer = numPieces / (size / 2)
 
-        for (square in Square.values.take(2 * numPieces)) {
+        for (square in Square.values.takeLast(2 * numPieces)) {
             if (square.black) board[square] = Piece(PieceType.PAWN, PieceColor.WHITE)
         }
 
-        for (square in Square.values.takeLast(2 * numPieces)) {
+        for (square in Square.values.take(2 * numPieces)) {
             if (square.black) board[square] = Piece(PieceType.PAWN, PieceColor.BLACK)
         }
-        
+
         return board
     }
+    }
+
+
 //
 //        // Posiciona peças brancas nas primeiras três linhas
 //        var i = 0
