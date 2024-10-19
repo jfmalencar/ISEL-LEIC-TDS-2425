@@ -2,22 +2,29 @@ package isel.leic.tds.checkers.ui
 
 import isel.leic.tds.checkers.model.*
 
-fun showBoard(Board: Map<Square, Piece?>) {
-    println("   +----------------+")
-    for (row in 0 until BOARD_DIM) {
-        print(" ${BOARD_DIM - row} |")
-        for (column in 0 until BOARD_DIM) {
+fun showBoard(board: Map<Square, Piece?>, size: Int) {
+    // Tamanho dinâmico da borda horizontal
+    val boardBorderHoriz = "+${"-".repeat(size * 2)}+"
+
+    println("   $boardBorderHoriz")
+    for (row in 0 until size) {
+        print(" ${size - row} |") //Nº da linha e adiciona Uma | por linha
+        for (column in 0 until size) { //Preenche os quadrados
             val square = Square(Row(row), Column(column))
             if (square.black) {
-                val piece = Board[square]
-                print(piece?.symbol?.plus(" ") ?: "- ")
-            } else print("  ")
+                val piece = board[square]
+                print(piece?.symbol?.plus(" ") ?: "- ") //Se não tiver símbolo, coloca -
+            } else {
+                print("  ") // Espaços brancos para quadrados brancos
+            }
         }
-        println("|")
+        println("|") // | ao fim da linha
     }
-    println("   +----------------+")
+    println("   $boardBorderHoriz")
+
+    // Letras das colunas
     print("    ")
-    for (column in 0 until BOARD_DIM) {
+    for (column in 0 until size) {
         print("${Column(column).symbol} ")
     }
     println()

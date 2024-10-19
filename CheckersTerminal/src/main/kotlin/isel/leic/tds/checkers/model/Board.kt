@@ -26,8 +26,6 @@ class Board private constructor(val size: Int = BOARD_DIM, val places: Map<Squar
             board[square] = null
         }
 
-        val rowsPerPlayer = numPieces / (size / 2)
-
         for (square in Square.values.takeLast(2 * numPieces)) {
             if (square.black) board[square] = Piece(PieceType.PAWN, PieceColor.WHITE)
         }
