@@ -26,40 +26,42 @@ class Piece(val type: PieceType, val color: PieceColor){
  * Caso a peça seja um peão, movimentos diagonais para a frente são permitidos.
  * Por implementar:
  *      movimentos para trás;
- *      divisão de movimentos por tipo de peça;
- *      generalização para diferentes tamanhos de tabuleiro.
  */
 fun Piece.canMove(board: Map<Square, Piece?>, curSquare:Square, nextSquare: Square): Boolean {
-    // Se uma peça for um peão, calcular a diferença entre linhas
+    // Calcular a diferença entre linhas
     val rowDiff = nextSquare.row.index - curSquare.row.index
-    // Se a diferença entre linhas for 1, a peça pode mover-se para a frente
-    if (rowDiff == 1) {
-        // Caso 1: O índice da coluna da casa atual é 0 (Movimento para a direita apenas)
-        if (curSquare.column.index == 0) {
-            if (nextSquare.column.index == 1) {
-                if (board[nextSquare] == null) {
-                    return true
-                }
-            }
-        }
-        // Caso 2: O índice da coluna da casa atual é 7 (Movimento para a esquerda apenas)
-        if (curSquare.column.index == 7) {
-            if (nextSquare.column.index == 6) {
-                if (board[nextSquare] == null) {
-                    return true
-                }
-            }
-        }
-        // Caso 3: O índice da coluna da casa atual é 1 a 6 (Movimento para a direita ou esquerda)
-        val colDiff = nextSquare.column.index - curSquare.column.index
-        if (rowDiff == 1) {
-            if (colDiff == 1 || colDiff == -1) {
-                if (board[nextSquare] == null) {
-                    return true
-                }
-            }
+    // Calcular a diferença entre colunas
+    val colDiff = nextSquare.column.index - curSquare.column.index
+
+    //Se for rei, pode andar em qualquer direção
+    if (this.isKing){
+        if (Math.abs(rowDiff) == Math.abs(colDiff ) && board[nextSquare] == null) {
+            return true
         }
     }
+    //Se for peão, pode andar uma linha e uma coluna. Verifica se posição destino válida
+    if (this.type == PieceType.PAWN) {
+        if (this.color == PieceColor.WHITE && rowDiff == 1 && Math.abs(colDiff) == 1 && board[nextSquare] == null) {
+            return true
+        }
+        if (this.color == PieceColor.BLACK && rowDiff == -1 && Math.abs(colDiff) == 1 && board[nextSquare] == null) {
+            return true
+        }
+    }
+    //Verifica por capturas: Salta por outras casas
+    if (Math.abs(rowDiff) == 2 && Math.abs(colDiff) == 2) {
+        val middleSquare = Square(
+            Row((curSquare.row.index + nextSquare.row.index) / 2),
+            Column((curSquare.column.index + nextSquare.column.index) / 2)
+        )
+        val middlePiece = board[middleSquare]
+
+        // Check if the middle square contains an opponent's piece
+        if (middlePiece != null && middlePiece.color != this.color && board[nextSquare] == null) {
+            return true
+        }
+    }
+
     return false
 }
 

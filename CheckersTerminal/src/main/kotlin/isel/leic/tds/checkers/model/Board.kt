@@ -6,16 +6,12 @@ const val BOARD_CELLS = BOARD_DIM * BOARD_DIM
 
 class Board private constructor(
     val size: Int = BOARD_DIM,
-    val places: Map<Square, Piece?> = emptyBoard(size)) {
+    val places: Map<Square, Piece?> = emptyBoard()) {
 
     companion object {
         // Função para criar um tabuleiro vazio (inicialmente todas as casas são nulas)
-        fun emptyBoard(size: Int): Map<Square, Piece?> {
-            val board = mutableMapOf<Square, Piece?>()
-            for (square in Square.values) {
-                board[square] = null
-            }
-            return board
+        fun emptyBoard(): Map<Square, Piece?> {
+            return Square.values.associateWith { null } // Mapa imutável
         }
 
         fun startBoard(size: Int): Map<Square, Piece?> {
@@ -42,6 +38,15 @@ class Board private constructor(
 
         return board
     }
+        fun Map<Square, Piece?>.play(from: Square, to: Square): Map<Square, Piece?> {
+            return this.mapValues { (square, piece) ->
+                when (square) {
+                    from -> null // Remove peça da posição atual
+                    to -> this[from] // Move peça para a nova posição
+                    else -> piece // Mantém o resto do tabuleiro inalterado
+                }
+            }
+        }
     }
 }
 

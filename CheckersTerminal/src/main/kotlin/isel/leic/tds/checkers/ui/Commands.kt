@@ -1,5 +1,6 @@
 package isel.leic.tds.checkers.ui
 import isel.leic.tds.checkers.model.*
+import isel.leic.tds.checkers.model.Board.Companion.play
 import isel.leic.tds.checkers.model.Board.Companion.startBoard
 
 data class LineCommand(val name: String, val args: List<String>)
@@ -22,7 +23,7 @@ object PlayCommand: Command("<position>"){
 
         require(piece.canMove(board, currentPos, wantedPos)){"Cannot move $piece from $currentPos to $wantedPos"}
 
-        return board.play(currentPos, wantedPos) /* TODO */
+        return board.play(currentPos, wantedPos)
     }
 }
 
@@ -33,20 +34,21 @@ fun getCmds()=mapOf(
     },
     "START" to object :Command() {
         override fun execute(args: List<String>, board: Map<Square, Piece?>?): Map<Square, Piece?>? {
-            checkNotNull(board){"No board to start on"}
-            return startBoard(BOARD_DIM) /* TODO */
+            return startBoard(BOARD_DIM)
         }
     },
     "GRID" to object :Command() {
         override fun execute(args: List<String>, board: Map<Square, Piece?>?): Map<Square, Piece?>? {
             checkNotNull(board){"No board to show"}
-            return board = showBoard(board, BOARD_DIM) /* TODO */
+            showBoard(board, BOARD_DIM)
+            return board
         }
     },
     "REFRESH" to object :Command() {
         override fun execute(args: List<String>, board: Map<Square, Piece?>?): Map<Square, Piece?>? {
             checkNotNull(board){"No board to refresh"}
             /* TODO */
+            return board
         }
     }
 )

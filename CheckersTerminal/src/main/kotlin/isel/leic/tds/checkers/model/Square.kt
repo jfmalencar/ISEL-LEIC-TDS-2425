@@ -42,10 +42,12 @@ class Square private constructor(val row: Row, val column: Column) { //A partir 
  * Se a string não for uma quadrícula válida, devolve null
  */
 fun String.toSquareOrNull(): Square? {
-    if (this.length != 2) return null
-    val row = this[0].toRowOrNull()
-    val col = this[1].toColumnOrNull()
-    return if (row != null && col != null) Square(row, col) else null
+    if (length != 2) return null
+    val rowChar = this[0].digitToIntOrNull() ?: return null
+    val colChar = this[1].lowercaseChar() // Converte para minúsculo
+    val row = Row.values.getOrNull(BOARD_DIM - rowChar) ?: return null // Converte para o número da linha pois o nº das linhas é inverso ao representado graficamente
+    val col = Column.values.find { it.symbol == colChar } ?: return null
+    return Square(row, col)
 }
 
 /**
