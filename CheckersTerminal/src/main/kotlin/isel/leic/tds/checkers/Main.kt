@@ -4,7 +4,7 @@ import isel.leic.tds.checkers.model.Board
 import isel.leic.tds.checkers.ui.*
 
 fun main() {
-    var board = Board.startBoard(BOARD_DIM)
+    var board: Board? = null
     val cmds = getCmds()
     while (true) {
         val (name, args) = readCommand()

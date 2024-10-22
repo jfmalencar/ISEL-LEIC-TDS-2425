@@ -6,8 +6,8 @@ const val BOARD_CELLS = BOARD_DIM * BOARD_DIM
 
 class Board private constructor(
     val size: Int = BOARD_DIM,
-    val places: Map<Square, Piece?> = emptyBoard()) {
-
+    val places: Map<Square, Piece?> = emptyBoard()
+) {
     companion object {
         // Função para criar um tabuleiro vazio (inicialmente todas as casas são nulas)
         fun emptyBoard(): Map<Square, Piece?> {
