@@ -2,16 +2,83 @@ package isel.leic.tds.checkers.model
 
 import kotlin.math.abs
 
-enum class PieceType {
-    PAWN, QUEEN,
-}
-enum class PieceColor {
-    WHITE, BLACK,
+typealias PieceSymbol = Char
+
+interface Piece {
+    val player: Player
+
+    fun canMove(board: Board, from: Square, to: Square): Boolean
+    fun canCapture(board: Board, from: Square, to: Square): Boolean
 }
 
-const val WHITE = 'w'
-const val BLACK = 'b'
+class Pawn(override val player: Player) : Piece {
 
+    override fun canMove(board: Board, from: Square, to: Square): Boolean {
+        val rowDiff = to.row.index - from.row.index
+        val colDiff = to.column.index - from.column.index
+
+        if (player == Player.WHITE && rowDiff == 1 && abs(colDiff) == 1 && board[to] == null) {
+            return true
+        }
+        if (player == Player.BLACK && rowDiff == -1 && abs(colDiff) == 1 && board[to] == null) {
+            return true
+        }
+        return false
+    }
+
+    override fun canCapture(board: Board, from: Square, to: Square): Boolean {
+        val rowDiff = to.row.index - from.row.index
+        val colDiff = to.column.index - from.column.index
+
+        if (abs(rowDiff) == 2 && abs(colDiff) == 2) {
+            val middleSquare = Square(
+                Row((from.row.index + to.row.index) / 2),
+                Column((from.column.index + to.column.index) / 2)
+            )
+            val middlePiece = board[middleSquare]
+
+            if (player == Player.WHITE && middlePiece != null && middlePiece.player == Player.BLACK && board[to] == null) {
+                return true
+            }
+            if (player == Player.BLACK && middlePiece != null && middlePiece.player == Player.WHITE && board[to] == null) {
+                return true
+            }
+        }
+        return false
+    }
+}
+
+class Queen(override val player: Player) : Piece {
+
+    override fun canMove(board: Board, from: Square, to: Square): Boolean {
+        val rowDiff = to.row.index - from.row.index
+        val colDiff = to.column.index - from.column.index
+
+        if (abs(rowDiff) == abs(colDiff)) {
+            val rowStep = if (rowDiff > 0) 1 else -1
+            val colStep = if (colDiff > 0) 1 else -1
+            var currentRow = from.row.index + rowStep
+            var currentCol = from.column.index + colStep
+
+            while (currentRow != to.row.index && currentCol != to.column.index) {
+                val currentSquare = Square(Row(currentRow), Column(currentCol))
+                if (board[currentSquare] != null) {
+                    return false
+                }
+                currentRow += rowStep
+                currentCol += colStep
+            }
+            return true
+        }
+        return false
+    }
+
+    override fun canCapture(board: Board, from: Square, to: Square): Boolean {
+        TODO("canCapture not yet implemented")
+    }
+}
+
+/*
 class Piece(val type: PieceType, val color: PieceColor){
     val isQueen: Boolean
         get() = type == PieceType.QUEEN
@@ -81,3 +148,4 @@ fun Piece.canCapture(board: Map<Square, Piece?>, curSquare:Square, nextSquare: S
     }
     return false
 }
+*/

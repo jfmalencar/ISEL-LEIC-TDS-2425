@@ -1,16 +1,15 @@
 package isel.leic.tds.checkers.ui
 import isel.leic.tds.checkers.model.*
-import isel.leic.tds.checkers.model.Board.Companion.play
 import isel.leic.tds.checkers.model.Board.Companion.startBoard
 
 
 abstract class Command(val synthax: String = "") {
-    open fun execute(args: List<String>, board: Map<Square, Piece?>?): Map<Square, Piece?>? = board
+    open fun execute(args: List<String>, board: Board?): Map<Square, Piece?>? = board
     open val isExit: Boolean get() = false
 }
 
 object PlayCommand: Command("<cur_position> <next_position>") {
-    override fun execute(args: List<String>, board: Map<Square, Piece?>?): Map<Square, Piece?>? {
+    override fun execute(args: List<String>, board: Board?): Map<Square, Piece?>? {
         checkNotNull(board) { "No board to play on" }
         require(args.isNotEmpty()) { "No position specified" }
         val currentPos = args[0].toSquareOrNull()
@@ -32,19 +31,19 @@ fun getCmds() = mapOf(
         override val isExit: Boolean get() = true
     },
     "START" to object : Command() {
-        override fun execute(args: List<String>, board: Map<Square, Piece?>?): Map<Square, Piece?>? {
+        override fun execute(args: List<String>, board: Board?): Map<Square, Piece?>? {
             return startBoard(BOARD_DIM)
         }
     },
     "GRID" to object : Command() {
-        override fun execute(args: List<String>, board: Map<Square, Piece?>?): Map<Square, Piece?>? {
+        override fun execute(args: List<String>, board: Board?): Map<Square, Piece?>? {
             checkNotNull(board) { "No board to show" }
             showBoard(board, BOARD_DIM)
             return board
         }
     },
     "REFRESH" to object : Command() {
-        override fun execute(args: List<String>, board: Map<Square, Piece?>?): Map<Square, Piece?>? {
+        override fun execute(args: List<String>, board: Board?): Map<Square, Piece?>? {
             checkNotNull(board) { "No board to refresh" }
             /* TODO */
             return board

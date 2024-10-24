@@ -29,25 +29,30 @@ class Board private constructor(
         }
 
         for (square in Square.values.takeLast(2 * numPieces)) {
-            if (square.black) board[square] = Piece(PieceType.PAWN, PieceColor.WHITE)
+            if (square.black) board[square] = Pawn(Player.WHITE)
         }
 
         for (square in Square.values.take(2 * numPieces)) {
-            if (square.black) board[square] = Piece(PieceType.PAWN, PieceColor.BLACK)
+            if (square.black) board[square] = Pawn(Player.BLACK)
         }
 
         return board
     }
-        fun Map<Square, Piece?>.play(from: Square, to: Square): Map<Square, Piece?> {
-            return this.mapValues { (square, piece) ->
-                when (square) {
-                    from -> null // Remove peça da posição atual
-                    to -> this[from] // Move peça para a nova posição
-                    else -> piece // Mantém o resto do tabuleiro inalterado
-                }
-            }
+
+    }
+}
+
+fun Board.play(from: Square, to: Square): Map<Square, Piece?> {
+    require(this[from] != null) { "No piece to move" }
+    require(this[to] == null) { "Destination square is not empty" }
+    return this.places.mapValues { (square, piece) ->
+        when (square) {
+            from -> null // Remove peça da posição atual
+            to -> this[from] // Move peça para a nova posição
+            else -> piece // Mantém o resto do tabuleiro inalterado
         }
     }
 }
 
+operator fun Board.get(square: Square): Piece? = places[square]
 
