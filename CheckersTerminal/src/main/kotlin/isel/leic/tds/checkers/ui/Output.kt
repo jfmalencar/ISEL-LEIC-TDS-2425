@@ -2,7 +2,9 @@ package isel.leic.tds.checkers.ui
 
 import isel.leic.tds.checkers.model.*
 
-fun showBoard(board: Map<Square, Piece?>, size: Int) {
+fun showBoard(board: Board?, size: Int) {
+    checkNotNull(board) { "No board to show" }
+
     // Tamanho dinâmico da borda horizontal
     val boardBorderHoriz = "+${"-".repeat(size * 2)}+"
 
@@ -13,7 +15,7 @@ fun showBoard(board: Map<Square, Piece?>, size: Int) {
             val square = Square(Row(row), Column(column))
             if (square.black) {
                 val piece = board[square]
-                print(piece?.symbol?.plus(" ") ?: "- ") //Se não tiver símbolo, coloca -
+                print(piece?.player?.symbol?.plus(" ") ?: "- ") //Se não tiver símbolo, coloca -
             } else {
                 print("  ") // Espaços brancos para quadrados brancos
             }
@@ -28,4 +30,9 @@ fun showBoard(board: Map<Square, Piece?>, size: Int) {
         print("${Column(column).symbol} ")
     }
     println()
+    println(when (board) {
+        is BoardRun -> "Turn: ${board.turn.symbol}"
+        is BoardWin -> "Winner: ${board.winner.symbol}"
+        else -> ""
+    })
 }

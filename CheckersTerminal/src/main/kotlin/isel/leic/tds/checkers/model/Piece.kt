@@ -17,10 +17,10 @@ class Pawn(override val player: Player) : Piece {
         val rowDiff = to.row.index - from.row.index
         val colDiff = to.column.index - from.column.index
 
-        if (player == Player.WHITE && rowDiff == 1 && abs(colDiff) == 1 && board[to] == null) {
+        if (player == Player.WHITE && rowDiff == -1 && abs(colDiff) == 1 && board[to] == null) {
             return true
         }
-        if (player == Player.BLACK && rowDiff == -1 && abs(colDiff) == 1 && board[to] == null) {
+        if (player == Player.BLACK && rowDiff == 1 && abs(colDiff) == 1 && board[to] == null) {
             return true
         }
         return false
@@ -73,8 +73,33 @@ class Queen(override val player: Player) : Piece {
         return false
     }
 
+
     override fun canCapture(board: Board, from: Square, to: Square): Boolean {
-        TODO("canCapture not yet implemented")
+        val rowDiff = to.row.index - from.row.index
+        val colDiff = to.column.index - from.column.index
+
+        if (abs(rowDiff) == abs(colDiff)) {
+            val rowStep = if (rowDiff > 0) 1 else -1
+            val colStep = if (colDiff > 0) 1 else -1
+            var currentRow = from.row.index + rowStep
+            var currentCol = from.column.index + colStep
+            var capturedPiece: Piece? = null
+
+            while (currentRow != to.row.index && currentCol != to.column.index) {
+                val currentSquare = Square(Row(currentRow), Column(currentCol))
+                val piece = board[currentSquare]
+                if (piece != null) {
+                    if (capturedPiece != null || piece.player == player) {
+                        return false
+                    }
+                    capturedPiece = piece
+                }
+                currentRow += rowStep
+                currentCol += colStep
+            }
+            return capturedPiece != null && board[to] == null
+        }
+        return false
     }
 }
 

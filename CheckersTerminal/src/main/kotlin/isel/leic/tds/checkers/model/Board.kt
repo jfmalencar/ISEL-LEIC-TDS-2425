@@ -2,8 +2,56 @@ package isel.leic.tds.checkers.model
 
 // Constante que representa a dimensão do tabuleiro
 const val BOARD_DIM = 8
-const val BOARD_CELLS = BOARD_DIM * BOARD_DIM
+const val BOARD_CELLS = BOARD_DIM * BOARD_DIM   // TODO: Verificar se é necessário
 
+private const val BLACK_LINE_LAST_ROW = 2   // 2 + 1 = 3 <=> 3ª linha
+private const val WHITE_LINE_FIRST_ROW = 5  // 5 + 1 = 6 <=> 6ª linha
+
+typealias Places = Map<Square, Piece?>
+
+sealed class Board(val places: Places)
+class BoardRun(val turn: Player, places: Places): Board(places)
+class BoardWin(val winner: Player, places: Places): Board(places)
+
+// TODO: Corrigir startBoard para utilizar a função abaixo
+fun Board(turn: Player = Player.WHITE): Board = BoardRun(turn, emptyMap())
+// ----------------------------------------------------------------
+
+operator fun Board.get(square: Square) = places[square]
+
+fun startBoard() : Board {
+    var places = mapOf<Square, Piece?>()
+
+    val blackPiecesSquares = Square.values.filter { it.row.index <= BLACK_LINE_LAST_ROW && it.black }
+    val whitePiecesSquares = Square.values.filter { it.row.index >= WHITE_LINE_FIRST_ROW && it.black }
+    val emptySquares = Square.values.filter { !it.black || (it.row.index in (BLACK_LINE_LAST_ROW + 1) until WHITE_LINE_FIRST_ROW) }
+
+    blackPiecesSquares.forEach { places += it to Pawn(Player.BLACK) }
+    whitePiecesSquares.forEach { places += it to Pawn(Player.WHITE) }
+    emptySquares.forEach { places += it to null }
+
+    return BoardRun(Player.WHITE, places)
+}
+
+fun Board.play(from: Square, to: Square): Board {
+    require(this[from] != null) { "No piece to move" }
+    require(this[to] == null) { "Destination square is not empty" }
+    when (this) {
+        is BoardWin -> error("Game Over")
+        is BoardRun -> {
+            val newPlaces = places.mapValues { (square, piece) ->
+                when (square) {
+                    from -> null // Remove peça da posição atual
+                    to -> this[from] // Move peça para a nova posição
+                    else -> piece // Mantém o resto do tabuleiro inalterado
+                }
+            }
+            return BoardRun(turn.other, newPlaces)
+        }
+    }
+}
+
+/*
 class Board private constructor(
     val size: Int = BOARD_DIM,
     val places: Map<Square, Piece?> = emptyBoard()
@@ -54,5 +102,7 @@ fun Board.play(from: Square, to: Square): Map<Square, Piece?> {
     }
 }
 
-operator fun Board.get(square: Square): Piece? = places[square]
+
+
+*/
 

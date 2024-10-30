@@ -4,14 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Added canCapture function.&#10;Renamed Layout to Output.&#10;Other small changes.">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_19_10_2024_12_00_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_19_10_2024_15_01__Changes_.xml" beforeDir="false" />
+    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Added interface Piece.&#10;Updated Pawn canMove.&#10;Updated Pawn canCapture.&#10;&#10;Updated Queen canMove.&#10;&#10;Added enum class Player.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Board.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Board.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/ui/Commands.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/ui/Commands.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/ui/Output.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/ui/Output.kt" afterDir="false" />
     </list>
     <list id="8248b420-32a3-49d0-beed-bf98fbedf4ad" name="Changes by Castilho" comment="" />
     <option name="SHOW_DIALOG" value="false" />
@@ -138,7 +136,7 @@
       <recent name="C:\ISEL\3_Semestre\TDS_-_Técnicas_de_Desenvolvimento_de_Software\Prática\Trabalhos\Checkers" />
     </key>
   </component>
-  <component name="RunManager" selected="JAR Application.tds1.jar">
+  <component name="RunManager" selected="Kotlin.MainKt">
     <configuration name="Checkers [init]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -205,8 +203,8 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="JAR Application.tds1.jar" />
         <item itemvalue="Kotlin.MainKt" />
+        <item itemvalue="JAR Application.tds1.jar" />
         <item itemvalue="Gradle.Checkers [init]" />
         <item itemvalue="Gradle.TestColumn" />
       </list>
@@ -241,7 +239,14 @@
       <workItem from="1729720724995" duration="7000" />
       <workItem from="1729759901978" duration="2273000" />
       <workItem from="1729807955726" duration="20000" />
-      <workItem from="1729807984383" duration="2718000" />
+      <workItem from="1729807984383" duration="3306000" />
+      <workItem from="1729846744145" duration="1634000" />
+      <workItem from="1730108635253" duration="2126000" />
+      <workItem from="1730222092963" duration="409000" />
+      <workItem from="1730222524497" duration="205000" />
+      <workItem from="1730222739355" duration="2000" />
+      <workItem from="1730223477611" duration="1684000" />
+      <workItem from="1730280943933" duration="353000" />
     </task>
     <task id="LOCAL-00001" summary="Repository refactor">
       <option name="closed" value="true" />
@@ -323,7 +328,15 @@
       <option name="project" value="LOCAL" />
       <updated>1729589791959</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Added interface Piece.&#10;Updated Pawn canMove.&#10;Updated Pawn canCapture.&#10;&#10;Updated Queen canMove.&#10;&#10;Added enum class Player.">
+      <option name="closed" value="true" />
+      <created>1729811279278</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1729811279278</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -350,6 +363,7 @@
     <MESSAGE value="Started implementing commands. Need to merge with the rest of the project." />
     <MESSAGE value="Added commands and simplifed code.&#10;Cannot make play. error on piece.canMove" />
     <MESSAGE value="Added canCapture function.&#10;Renamed Layout to Output.&#10;Other small changes." />
-    <option name="LAST_COMMIT_MESSAGE" value="Added canCapture function.&#10;Renamed Layout to Output.&#10;Other small changes." />
+    <MESSAGE value="Added interface Piece.&#10;Updated Pawn canMove.&#10;Updated Pawn canCapture.&#10;&#10;Updated Queen canMove.&#10;&#10;Added enum class Player." />
+    <option name="LAST_COMMIT_MESSAGE" value="Added interface Piece.&#10;Updated Pawn canMove.&#10;Updated Pawn canCapture.&#10;&#10;Updated Queen canMove.&#10;&#10;Added enum class Player." />
   </component>
 </project>
