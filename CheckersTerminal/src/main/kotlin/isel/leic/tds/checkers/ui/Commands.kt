@@ -18,7 +18,7 @@ object PlayCommand: Command("<cur_position> <next_position>") {
         requireNotNull(wantedPos) { "Invalid position: ${args[1]}" }
         val piece = requireNotNull(board[currentPos]) { "No piece at $currentPos" }
 
-        require(piece.canMove(board, currentPos, wantedPos)) { "Cannot move ${piece.player.symbol} from $currentPos to $wantedPos" }
+        require(piece.canMove(board, currentPos, wantedPos) || piece.canCapture(board, currentPos, wantedPos)) { "Cannot move ${piece.player.symbol} from $currentPos to $wantedPos" }
 
         return board.play(currentPos, wantedPos)
 

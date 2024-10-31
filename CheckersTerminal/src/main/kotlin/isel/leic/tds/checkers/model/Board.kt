@@ -1,5 +1,7 @@
 package isel.leic.tds.checkers.model
 
+import kotlin.math.absoluteValue
+
 // Constante que representa a dimensão do tabuleiro
 const val BOARD_DIM = 8
 const val BOARD_CELLS = BOARD_DIM * BOARD_DIM   // TODO: Verificar se é necessário
@@ -39,17 +41,29 @@ fun Board.play(from: Square, to: Square): Board {
     when (this) {
         is BoardWin -> error("Game Over")
         is BoardRun -> {
+            val capturedSquare = getCapturedSquare(from, to)
             val newPlaces = places.mapValues { (square, piece) ->
                 when (square) {
-                    from -> null // Remove peça da posição atual
-                    to -> this[from] // Move peça para a nova posição
-                    else -> piece // Mantém o resto do tabuleiro inalterado
+                    from -> null // Remove piece from current position
+                    to -> this[from] // Move piece to new position
+                    capturedSquare -> null // Remove captured piece
+                    else -> piece // Keep other pieces unchanged
                 }
             }
             return BoardRun(turn.other, newPlaces)
         }
     }
 }
+
+fun getCapturedSquare(from: Square, to: Square): Square? {
+    val deltaRow = (from.row.index - to.row.index).absoluteValue
+    val deltaColumn = (from.column.index - to.column.index).absoluteValue
+    if (deltaRow == 2 && deltaColumn == 2) {
+        return Square.invoke(Row((from.row.index + to.row.index) / 2), Column((from.column.index + to.column.index) / 2))
+    }
+    return null
+}
+
 
 /*
 class Board private constructor(

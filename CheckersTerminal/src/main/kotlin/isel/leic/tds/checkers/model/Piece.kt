@@ -6,13 +6,12 @@ typealias PieceSymbol = Char
 
 interface Piece {
     val player: Player
-
     fun canMove(board: Board, from: Square, to: Square): Boolean
     fun canCapture(board: Board, from: Square, to: Square): Boolean
+
 }
 
 class Pawn(override val player: Player) : Piece {
-
     override fun canMove(board: Board, from: Square, to: Square): Boolean {
         val rowDiff = to.row.index - from.row.index
         val colDiff = to.column.index - from.column.index
@@ -46,10 +45,20 @@ class Pawn(override val player: Player) : Piece {
         }
         return false
     }
+    //TODO Ligar isto ao restante para transformar o simbolo da peça ao ficar queen
+    fun hasReachedOppositeSide(board: Board): Queen {
+        val square = board.places.filterValues { it == this }.keys.first()
+        when (player) {
+            Player.WHITE -> square.row.index == 0
+            Player.BLACK -> square.row.index == BOARD_DIM-1
+        }
+        return Queen(player)
+    }
 }
 
 class Queen(override val player: Player) : Piece {
 
+    val symbol: PieceSymbol = if(player == Player.WHITE) 'W' else 'B' //TODO Ligar isto ao restante para transformar o simbolo da peça ao ficar queen
     override fun canMove(board: Board, from: Square, to: Square): Boolean {
         val rowDiff = to.row.index - from.row.index
         val colDiff = to.column.index - from.column.index
