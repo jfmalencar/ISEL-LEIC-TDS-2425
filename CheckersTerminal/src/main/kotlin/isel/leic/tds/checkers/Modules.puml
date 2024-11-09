@@ -1,0 +1,46 @@
+@startuml
+
+skinparam componentStyle rectangle
+
+[Main]
+
+package ui {
+  [Input]
+  [Commands] ..> [Output]
+}
+
+package model {
+  [Clash] ..> [Game]
+  [Clash] ..> [Storage]
+
+  [Game] ..> [Board]
+  [Board] ..> [Piece]
+  [Board] ..> [Square]
+  [Piece] ..> [Player]
+
+  [Square] ..> [Row]
+  [Square] ..> [Column]
+}
+
+
+
+
+
+
+
+[Main] -[hidden]- ui
+ui -[hidden]- model
+
+
+
+
+' Relações de Acoplamento
+[Main] --> [Input]
+[Main] --> [Commands]
+[Main] --> [Clash]
+[Commands] -> [Game]
+[Output] -up-> [Game]
+[Output] -> [Board]
+
+
+@enduml

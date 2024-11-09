@@ -1,5 +1,6 @@
 package isel.leic.tds.checkers.model
 
+import isel.leic.tds.storage.Serializer
 import kotlin.math.absoluteValue
 
 // Constante que representa a dimensão do tabuleiro
@@ -16,12 +17,12 @@ class BoardRun(val turn: Player, places: Places): Board(places)
 class BoardWin(val winner: Player, places: Places): Board(places)
 
 // TODO: Corrigir startBoard para utilizar a função abaixo
-fun Board(turn: Player = Player.WHITE): Board = BoardRun(turn, emptyMap())
+fun Board(turn: Player = Player.WHITE): Board = BoardRun(turn, startBoard())
 // ----------------------------------------------------------------
 
 operator fun Board.get(square: Square) = places[square]
 
-fun startBoard() : Board {
+fun startBoard() : Places {
     var places = mapOf<Square, Piece?>()
 
     val blackPiecesSquares = Square.values.filter { it.row.index <= BLACK_LINE_LAST_ROW && it.black }
@@ -32,7 +33,7 @@ fun startBoard() : Board {
     whitePiecesSquares.forEach { places += it to Pawn(Player.WHITE) }
     emptySquares.forEach { places += it to null }
 
-    return BoardRun(Player.WHITE, places)
+    return places
 }
 
 fun Board.play(from: Square, to: Square): Board {
@@ -64,7 +65,31 @@ fun getCapturedSquare(from: Square, to: Square): Square? {
     return null
 }
 
+object BoardSerializer: Serializer<Board> {
+    override fun serialize(data: Board): String {
+        val moves = data.places.filterValues { it != null }.map { "${it.key}:${it.value}" }.joinToString(" ")
+        return when(data) {
+            is BoardRun -> "RUN ${data.turn}"
+            is BoardWin -> "WIN ${data.winner}"
+        } + " | $moves"
+    }
 
+    override fun deserialize(text: String): Board {
+        val (state, plays) = text.split(" | ")
+        val (type, player) = state.split(" ")
+        check(plays.isNotEmpty()) { "Empty board" }
+        val placesSaved = plays.split(" ").associate {
+            val (square, piece) = it.split(":")
+            square.toSquare() to piece.toPiece()
+        }
+        val places = placesSaved + Square.values.filter { it !in placesSaved }.associateWith { null }
+        return when(type) {
+            "RUN" -> BoardRun(Player.valueOf(player), places)
+            "WIN" -> BoardWin(Player.valueOf(player), places)
+            else -> error("Invalid state $type")
+        }
+    }
+}
 /*
 class Board private constructor(
     val size: Int = BOARD_DIM,

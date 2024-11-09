@@ -4,14 +4,32 @@ import kotlin.math.abs
 
 typealias PieceSymbol = Char
 
-interface Piece {
-    val player: Player
-    fun canMove(board: Board, from: Square, to: Square): Boolean
-    fun canCapture(board: Board, from: Square, to: Square): Boolean
+val QUEEN_SYMBOLS = 'A'..'Z'
 
+sealed class Piece {
+    abstract val player: Player
+    abstract fun canMove(board: Board, from: Square, to: Square): Boolean
+    abstract fun canCapture(board: Board, from: Square, to: Square): Boolean
+
+    override fun toString(): String {
+        return when (this) {
+            is Pawn -> player.symbol
+            is Queen -> player.symbol.uppercase()
+        }.toString()
+    }
 }
 
-class Pawn(override val player: Player) : Piece {
+fun String.toPiece(): Piece? {
+    if (this.isBlank()) return null
+    val player = Player.entries.first { it.symbol == this[0].lowercaseChar() }
+    return when (this[0]) {
+        in QUEEN_SYMBOLS -> Queen(player)
+        else -> Pawn(player)
+    }
+}
+
+
+class Pawn(override val player: Player) : Piece() {
     override fun canMove(board: Board, from: Square, to: Square): Boolean {
         val rowDiff = to.row.index - from.row.index
         val colDiff = to.column.index - from.column.index
@@ -56,9 +74,7 @@ class Pawn(override val player: Player) : Piece {
     }
 }
 
-class Queen(override val player: Player) : Piece {
-
-    val symbol: PieceSymbol = if(player == Player.WHITE) 'W' else 'B' //TODO Ligar isto ao restante para transformar o simbolo da peça ao ficar queen
+class Queen(override val player: Player) : Piece() {
     override fun canMove(board: Board, from: Square, to: Square): Boolean {
         val rowDiff = to.row.index - from.row.index
         val colDiff = to.column.index - from.column.index
