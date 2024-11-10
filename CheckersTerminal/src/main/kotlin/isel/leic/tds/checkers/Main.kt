@@ -4,7 +4,7 @@ import isel.leic.tds.checkers.ui.*
 import isel.leic.tds.storage.TextFileStorage
 
 fun main() {
-    var clash = Clash(TextFileStorage("games", GameSerializer))
+    var clash = Clash(TextFileStorage("saves", GameSerializer))
     val cmds = getCmds()
     while (true) {
         val (name, args) = readCommand()

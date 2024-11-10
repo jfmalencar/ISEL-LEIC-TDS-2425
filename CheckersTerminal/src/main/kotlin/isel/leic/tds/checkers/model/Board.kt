@@ -37,6 +37,7 @@ fun startBoard() : Places {
 }
 
 fun Board.play(from: Square, to: Square): Board {
+    require(to.black) { "Invalid destination square" }
     require(this[from] != null) { "No piece to move" }
     require(this[to] == null) { "Destination square is not empty" }
     when (this) {
