@@ -5,7 +5,6 @@ import kotlin.math.absoluteValue
 
 // Constante que representa a dimensão do tabuleiro
 const val BOARD_DIM = 8
-const val BOARD_CELLS = BOARD_DIM * BOARD_DIM   // TODO: Verificar se é necessário
 
 private const val BLACK_LINE_LAST_ROW = 2   // 2 + 1 = 3 <=> 3ª linha
 private const val WHITE_LINE_FIRST_ROW = 5  // 5 + 1 = 6 <=> 6ª linha
@@ -16,9 +15,7 @@ sealed class Board(val places: Places)
 class BoardRun(val turn: Player, places: Places): Board(places)
 class BoardWin(val winner: Player, places: Places): Board(places)
 
-// TODO: Corrigir startBoard para utilizar a função abaixo
 fun Board(turn: Player = Player.WHITE): Board = BoardRun(turn, startBoard())
-// ----------------------------------------------------------------
 
 operator fun Board.get(square: Square) = places[square]
 
@@ -38,12 +35,41 @@ fun startBoard() : Places {
 
 fun Board.play(from: Square, to: Square): Board {
     require(to.black) { "Invalid destination square" }
-    require(this[from] != null) { "No piece to move" }
+    requireNotNull(this[from]) { "No piece to move" }
     require(this[to] == null) { "Destination square is not empty" }
     when (this) {
         is BoardWin -> error("Game Over")
         is BoardRun -> {
-            val capturedSquare = getCapturedSquare(from, to)
+            when {
+                this[from]?.canCapture(this, from, to) ?: false -> {
+                    val capturedSquare = getCapturedSquare(from, to)
+                    val newPlaces = places.mapValues { (square, piece) ->
+                        when (square) {
+                            from -> null // Remove piece from current position
+                            to -> this[from]?.promoteIfLastRow(this) // Move piece to new position and promotes it to Queen if last row
+                            capturedSquare -> null // Remove captured piece
+                            else -> piece // Keep other pieces unchanged
+                        }
+                    }
+                    return BoardRun(turn.other, newPlaces)
+                }
+                this[from]?.canMove(this, from, to) ?: false -> {
+                    val newPlaces = places.mapValues { (square, piece) ->
+                        when (square) {
+                            from -> null // Remove piece from current position
+                            to -> this[from] // Move piece to new position
+                            else -> piece // Keep other pieces unchanged
+                        }
+                    }
+                    return BoardRun(turn.other, newPlaces)
+                }
+                else -> error("Invalid move")
+            }
+
+
+
+
+            /*val capturedSquare = getCapturedSquare(from, to)
             val newPlaces = places.mapValues { (square, piece) ->
                 when (square) {
                     from -> null // Remove piece from current position
@@ -52,7 +78,8 @@ fun Board.play(from: Square, to: Square): Board {
                     else -> piece // Keep other pieces unchanged
                 }
             }
-            return BoardRun(turn.other, newPlaces)
+            val winner =
+            return BoardRun(turn.other, newPlaces)*/
         }
     }
 }
@@ -61,7 +88,7 @@ fun getCapturedSquare(from: Square, to: Square): Square? {
     val deltaRow = (from.row.index - to.row.index).absoluteValue
     val deltaColumn = (from.column.index - to.column.index).absoluteValue
     if (deltaRow == 2 && deltaColumn == 2) {
-        return Square.invoke(Row((from.row.index + to.row.index) / 2), Column((from.column.index + to.column.index) / 2))
+        return Square(Row((from.row.index + to.row.index) / 2), Column((from.column.index + to.column.index) / 2))
     }
     return null
 }
@@ -91,58 +118,3 @@ object BoardSerializer: Serializer<Board> {
         }
     }
 }
-/*
-class Board private constructor(
-    val size: Int = BOARD_DIM,
-    val places: Map<Square, Piece?> = emptyBoard()
-) {
-    companion object {
-        // Função para criar um tabuleiro vazio (inicialmente todas as casas são nulas)
-        fun emptyBoard(): Map<Square, Piece?> {
-            return Square.values.associateWith { null } // Mapa imutável
-        }
-
-        fun startBoard(size: Int): Map<Square, Piece?> {
-        val numPieces = when (BOARD_DIM) {
-            4 -> 2
-            6 -> 6
-            8 -> 12
-            10 -> 20
-            else -> 12
-        }
-
-        val board = mutableMapOf<Square, Piece?>()
-        for (square in Square.values) {
-            board[square] = null
-        }
-
-        for (square in Square.values.takeLast(2 * numPieces)) {
-            if (square.black) board[square] = Pawn(Player.WHITE)
-        }
-
-        for (square in Square.values.take(2 * numPieces)) {
-            if (square.black) board[square] = Pawn(Player.BLACK)
-        }
-
-        return board
-    }
-
-    }
-}
-
-fun Board.play(from: Square, to: Square): Map<Square, Piece?> {
-    require(this[from] != null) { "No piece to move" }
-    require(this[to] == null) { "Destination square is not empty" }
-    return this.places.mapValues { (square, piece) ->
-        when (square) {
-            from -> null // Remove peça da posição atual
-            to -> this[from] // Move peça para a nova posição
-            else -> piece // Mantém o resto do tabuleiro inalterado
-        }
-    }
-}
-
-
-
-*/
-

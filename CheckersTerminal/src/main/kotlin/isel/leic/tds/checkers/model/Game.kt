@@ -10,9 +10,6 @@ data class Game(
     val score: Score = (Player.entries+null).associateWith { 0 }
 )
 
-// TODO: Add GameSerializer
-// Format: <firstPlayer> # <score> # <board>
-// Example: "X # X:2 O:1 null:4 # RUN X | 4:X 0:O 5:X 1:O"
 object GameSerializer: Serializer<Game> {
     override fun serialize(data: Game): String {
         val score = data.score.map { "${it.key}:${it.value}" }.joinToString(" ")
@@ -40,7 +37,6 @@ fun Game.newBoard() = Game(
     score = if (board is BoardRun) score.advance(board.turn.other) else score
 )
 
-// TODO: Format Game.play to fit the new Board.play
 fun Game.play(from: Square, to: Square): Game {
     checkNotNull(board) { "No board" }
     val board = board.play(from, to)

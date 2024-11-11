@@ -4,8 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Added multiple files.&#10;Added Storage package.&#10;Added Clash and Game classes.">
+    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Fixed destination square bug.&#10;New save game folder &quot;saves&quot;.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/Example.puml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/Modules.puml" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/Modules.puml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Board.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Board.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Game.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Game.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Model.puml" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Model.puml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/ui/Commands.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/ui/Commands.kt" afterDir="false" />
     </list>
     <list id="8248b420-32a3-49d0-beed-bf98fbedf4ad" name="Changes by Castilho" comment="" />
     <option name="SHOW_DIALOG" value="false" />
@@ -68,8 +75,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Kotlin File" />
         <option value="UML Class" />
+        <option value="Kotlin File" />
+        <option value="Kotlin Class" />
       </list>
     </option>
   </component>
@@ -109,35 +117,41 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;DefaultPlantUmlFileTemplate&quot;: &quot;UML Class&quot;,
-    &quot;Gradle.Build CheckersTerminal.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Checkers [build].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Checkers [init].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestColumn.executor&quot;: &quot;Run&quot;,
-    &quot;JAR Application.tds1.jar.executor&quot;: &quot;Run&quot;,
-    &quot;Kotlin.MainKt.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;com.codeium.enabled&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/ISEL/3_Semestre/TDS/Pratica/Trabalhos/Checkers/CheckersTerminal/BackUp_checkers_kt&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultPlantUmlFileTemplate": "UML Class",
+    "Gradle.Build CheckersTerminal.executor": "Run",
+    "Gradle.Checkers [build].executor": "Run",
+    "Gradle.Checkers [init].executor": "Run",
+    "Gradle.TestColumn.executor": "Run",
+    "Gradle.TestDiagonal.executor": "Run",
+    "Gradle.TestDiagonal.test diagonal print.executor": "Run",
+    "Gradle.TestDiagonal.test diagonal size.executor": "Run",
+    "Gradle.TestDiagonal.test diagonal squares.executor": "Run",
+    "Gradle.TestPawn.test canMove.executor": "Run",
+    "JAR Application.tds1.jar.executor": "Run",
+    "Kotlin.MainKt.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "com.codeium.enabled": "true",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/ISEL/3_Semestre/TDS/Pratica/Trabalhos/Checkers/CheckersTerminal/backup",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\ISEL\3_Semestre\TDS\Pratica\Trabalhos\Checkers\CheckersTerminal\backup" />
       <recent name="C:\ISEL\3_Semestre\TDS\Pratica\Trabalhos\Checkers\CheckersTerminal\BackUp_checkers_kt" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
@@ -145,30 +159,8 @@
       <recent name="C:\ISEL\3_Semestre\TDS_-_Técnicas_de_Desenvolvimento_de_Software\Prática\Trabalhos\Checkers" />
     </key>
   </component>
-  <component name="RunManager" selected="Kotlin.MainKt">
-    <configuration name="Checkers [init]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value="init" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="TestColumn" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+  <component name="RunManager" selected="Gradle.TestDiagonal">
+    <configuration name="TestDiagonal" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$/CheckersTerminal" />
@@ -181,7 +173,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;TestColumn&quot;" />
+            <option value="&quot;TestDiagonal&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -192,30 +184,100 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="tds1.jar" type="JarApplication" singleton="false" temporary="true">
-      <option name="JAR_PATH" value="$PROJECT_DIR$/CheckersTerminal/tds1.jar" />
-      <option name="ALTERNATIVE_JRE_PATH" />
+    <configuration name="TestDiagonal.test diagonal print" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/CheckersTerminal" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;TestDiagonal.test diagonal print&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="MainKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+    <configuration name="TestDiagonal.test diagonal squares" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/CheckersTerminal" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;TestDiagonal.test diagonal squares&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="TestPawn.test canMove" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/CheckersTerminal" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;TestPawn.test canMove&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="MainKt" type="JetRunConfigurationType" singleton="false" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="isel.leic.tds.checkers.MainKt" />
       <module name="CheckersTerminal.main" />
+      <shortenClasspath name="NONE" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <list>
-      <item itemvalue="Gradle.Checkers [init]" />
-      <item itemvalue="Gradle.TestColumn" />
-      <item itemvalue="JAR Application.tds1.jar" />
+      <item itemvalue="Gradle.TestDiagonal.test diagonal print" />
+      <item itemvalue="Gradle.TestPawn.test canMove" />
+      <item itemvalue="Gradle.TestDiagonal.test diagonal squares" />
+      <item itemvalue="Gradle.TestDiagonal" />
       <item itemvalue="Kotlin.MainKt" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.TestDiagonal" />
+        <item itemvalue="Gradle.TestDiagonal.test diagonal print" />
+        <item itemvalue="Gradle.TestDiagonal.test diagonal squares" />
         <item itemvalue="Kotlin.MainKt" />
-        <item itemvalue="JAR Application.tds1.jar" />
-        <item itemvalue="Gradle.Checkers [init]" />
-        <item itemvalue="Gradle.TestColumn" />
+        <item itemvalue="Gradle.TestPawn.test canMove" />
       </list>
     </recent_temporary>
   </component>
@@ -266,6 +328,11 @@
       <workItem from="1731091223762" duration="378000" />
       <workItem from="1731153253458" duration="3944000" />
       <workItem from="1731244699425" duration="152000" />
+      <workItem from="1731254745658" duration="306000" />
+      <workItem from="1731320678384" duration="4671000" />
+      <workItem from="1731332451875" duration="956000" />
+      <workItem from="1731343518738" duration="5764000" />
+      <workItem from="1731362470811" duration="3021000" />
     </task>
     <task id="LOCAL-00001" summary="Repository refactor">
       <option name="closed" value="true" />
@@ -371,7 +438,15 @@
       <option name="project" value="LOCAL" />
       <updated>1731168253076</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="Fixed destination square bug.&#10;New save game folder &quot;saves&quot;.">
+      <option name="closed" value="true" />
+      <created>1731255041378</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1731255041378</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -401,6 +476,7 @@
     <MESSAGE value="Added interface Piece.&#10;Updated Pawn canMove.&#10;Updated Pawn canCapture.&#10;&#10;Updated Queen canMove.&#10;&#10;Added enum class Player." />
     <MESSAGE value="Finished Pawn and Queen canMove.&#10;Implemented canCapture (Not tested yet).&#10;Implemented Board classes Run and Win.&#10;showBoard now prints the current turn or winner.&#10;Fixed Command execute return type." />
     <MESSAGE value="Added multiple files.&#10;Added Storage package.&#10;Added Clash and Game classes." />
-    <option name="LAST_COMMIT_MESSAGE" value="Added multiple files.&#10;Added Storage package.&#10;Added Clash and Game classes." />
+    <MESSAGE value="Fixed destination square bug.&#10;New save game folder &quot;saves&quot;." />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed destination square bug.&#10;New save game folder &quot;saves&quot;." />
   </component>
 </project>

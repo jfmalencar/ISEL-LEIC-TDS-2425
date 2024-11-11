@@ -17,6 +17,9 @@ package model {
   [Board] ..> [Piece]
   [Board] ..> [Square]
   [Piece] ..> [Player]
+  [Board] ..> [Diagonal]
+  [Diagonal] ..> [Piece]
+
 
   [Square] ..> [Row]
   [Square] ..> [Column]
@@ -26,15 +29,9 @@ package model {
 
 
 
-
-
 [Main] -[hidden]- ui
 ui -[hidden]- model
 
-
-
-
-' Relações de Acoplamento
 [Main] --> [Input]
 [Main] --> [Commands]
 [Main] --> [Clash]

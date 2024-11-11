@@ -2,7 +2,6 @@ package isel.leic.tds.checkers.ui
 import isel.leic.tds.checkers.model.*
 
 
-
 class Command(
     val synthax: String = "",
     val isTerminate: Boolean = false,
@@ -34,26 +33,5 @@ fun getCmds() = mapOf(
         clash.game.board.show(clash.sidePlayer)
     } },
     "SCORE" to Command {_, clash -> clash.also { (it as? ClashRun)?.game?.showScore() } },
-    "REFRESH" to commandNoArgs ( Clash::refresh ),
-
-    /** TODO: Implementar
-     * Comando REFRESH;
-     * Interface de leitura e escrita do ficheiro do jogo;
-     * Alterar o main para permitir continuar um jogo (CONTINUE); <- Modo Multiplayer em duas execuções diferentes
-
-        "REFRESH" to object : Command() {
-            override fun execute(args: List<String>, board: Board?): Board? {
-                checkNotNull(board) { "No board to refresh" }
-                // IMPLEMENTAR
-                return board
-            }
-        }
-
-        "CONTINUE" to object : Command() {
-            override fun execute(args: List<String>, board: Board?): Board? {
-                // IMPLEMENTAR
-                return board
-            }
-        }
-    */
+    "REFRESH" to commandNoArgs ( Clash::refresh )
 )
