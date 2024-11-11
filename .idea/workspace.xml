@@ -4,16 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Fixed destination square bug.&#10;New save game folder &quot;saves&quot;.">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/Example.puml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/Modules.puml" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/Modules.puml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Board.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Board.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Game.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Game.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Model.puml" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Model.puml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/ui/Commands.kt" beforeDir="false" afterPath="$PROJECT_DIR$/CheckersTerminal/src/main/kotlin/isel/leic/tds/checkers/ui/Commands.kt" afterDir="false" />
-    </list>
+    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="New Diagonal class.&#10;Update on UML files.&#10;Update on Piece movement funtions to use diagonals." />
     <list id="8248b420-32a3-49d0-beed-bf98fbedf4ad" name="Changes by Castilho" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -332,7 +323,7 @@
       <workItem from="1731320678384" duration="4671000" />
       <workItem from="1731332451875" duration="956000" />
       <workItem from="1731343518738" duration="5764000" />
-      <workItem from="1731362470811" duration="3021000" />
+      <workItem from="1731362470811" duration="3354000" />
     </task>
     <task id="LOCAL-00001" summary="Repository refactor">
       <option name="closed" value="true" />
@@ -446,7 +437,15 @@
       <option name="project" value="LOCAL" />
       <updated>1731255041378</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="New Diagonal class.&#10;Update on UML files.&#10;Update on Piece movement funtions to use diagonals.">
+      <option name="closed" value="true" />
+      <created>1731367132197</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1731367132197</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -477,6 +476,7 @@
     <MESSAGE value="Finished Pawn and Queen canMove.&#10;Implemented canCapture (Not tested yet).&#10;Implemented Board classes Run and Win.&#10;showBoard now prints the current turn or winner.&#10;Fixed Command execute return type." />
     <MESSAGE value="Added multiple files.&#10;Added Storage package.&#10;Added Clash and Game classes." />
     <MESSAGE value="Fixed destination square bug.&#10;New save game folder &quot;saves&quot;." />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixed destination square bug.&#10;New save game folder &quot;saves&quot;." />
+    <MESSAGE value="New Diagonal class.&#10;Update on UML files.&#10;Update on Piece movement funtions to use diagonals." />
+    <option name="LAST_COMMIT_MESSAGE" value="New Diagonal class.&#10;Update on UML files.&#10;Update on Piece movement funtions to use diagonals." />
   </component>
 </project>

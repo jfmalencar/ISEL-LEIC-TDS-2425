@@ -65,21 +65,6 @@ fun Board.play(from: Square, to: Square): Board {
                 }
                 else -> error("Invalid move")
             }
-
-
-
-
-            /*val capturedSquare = getCapturedSquare(from, to)
-            val newPlaces = places.mapValues { (square, piece) ->
-                when (square) {
-                    from -> null // Remove piece from current position
-                    to -> this[from] // Move piece to new position
-                    capturedSquare -> null // Remove captured piece
-                    else -> piece // Keep other pieces unchanged
-                }
-            }
-            val winner =
-            return BoardRun(turn.other, newPlaces)*/
         }
     }
 }
