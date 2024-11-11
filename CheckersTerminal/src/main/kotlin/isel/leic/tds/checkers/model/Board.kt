@@ -33,6 +33,8 @@ fun startBoard() : Places {
     return places
 }
 
+// TODO: Implementar as condições de vitória, ausência de peças e impossibilidade de movimento
+// TODO: Implementar as capturas múltiplas
 fun Board.play(from: Square, to: Square): Board {
     require(to.black) { "Invalid destination square" }
     requireNotNull(this[from]) { "No piece to move" }
@@ -46,6 +48,7 @@ fun Board.play(from: Square, to: Square): Board {
                     val newPlaces = places.mapValues { (square, piece) ->
                         when (square) {
                             from -> null // Remove piece from current position
+                            // TODO: Consertar a promoção de peças, pois não está a funcionar
                             to -> this[from]?.promoteIfLastRow(this) // Move piece to new position and promotes it to Queen if last row
                             capturedSquare -> null // Remove captured piece
                             else -> piece // Keep other pieces unchanged
