@@ -20,7 +20,7 @@ sealed class Piece {
 
     fun promoteIfLastRow(board: Board): Piece {
         return when (this) {
-            is Pawn -> hasReachedOppositeSide(board)
+            is Pawn -> if (hasReachedOppositeSide(board)) Queen(player) else this
             else -> this
         }
     }
@@ -75,13 +75,12 @@ class Pawn(override val player: Player) : Piece() {
         return false
     }
 
-    fun hasReachedOppositeSide(board: Board): Queen {
+    fun hasReachedOppositeSide(board: Board): Boolean {
         val square = board.places.filterValues { it == this }.keys.first()
-        when (player) {
+        return when (player) {
             Player.WHITE -> square.row.index == 0
             Player.BLACK -> square.row.index == BOARD_DIM-1
         }
-        return Queen(player)
     }
 
 

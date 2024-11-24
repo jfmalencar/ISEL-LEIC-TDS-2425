@@ -33,8 +33,8 @@ fun startBoard() : Places {
     return places
 }
 
-// TODO: Implementar as condições de vitória, ausência de peças e impossibilidade de movimento
-// TODO: Implementar as capturas múltiplas
+// TODO(?): Implementar as condições de vitória, ausência de peças e impossibilidade de movimento
+// TODO(?): Implementar as capturas múltiplas
 fun Board.play(from: Square, to: Square): Board {
     require(to.black) { "Invalid destination square" }
     requireNotNull(this[from]) { "No piece to move" }
@@ -43,20 +43,23 @@ fun Board.play(from: Square, to: Square): Board {
         is BoardWin -> error("Game Over")
         is BoardRun -> {
             when {
-                this[from]?.canCapture(this, from, to) ?: false -> {
+                this[from]?.canCapture(this, from, to) == true -> {
                     val capturedSquare = getCapturedSquare(from, to)
                     val newPlaces = places.mapValues { (square, piece) ->
                         when (square) {
                             from -> null // Remove piece from current position
-                            // TODO: Consertar a promoção de peças, pois não está a funcionar
-                            to -> this[from]?.promoteIfLastRow(this) // Move piece to new position and promotes it to Queen if last row
+                            to -> this[from]?.promoteIfLastRow(this) // Move piece to new position and promote if necessary
                             capturedSquare -> null // Remove captured piece
                             else -> piece // Keep other pieces unchanged
                         }
                     }
-                    return BoardRun(turn.other, newPlaces)
+
+                    /**Alterações começam aqui**/
+                    val newBoard = BoardRun(turn, newPlaces)
+                    val nextCaptures = Square.values.filter { newBoard[to]?.canCapture(newBoard, to, it) == true }
+                    return if (nextCaptures.isNotEmpty()) newBoard else newBoard.checkVictoryConditions()
                 }
-                this[from]?.canMove(this, from, to) ?: false -> {
+                this[from]?.canMove(this, from, to) == true -> {
                     val newPlaces = places.mapValues { (square, piece) ->
                         when (square) {
                             from -> null // Remove piece from current position
@@ -64,13 +67,43 @@ fun Board.play(from: Square, to: Square): Board {
                             else -> piece // Keep other pieces unchanged
                         }
                     }
-                    return BoardRun(turn.other, newPlaces)
+                    return BoardRun(turn.other, newPlaces).checkVictoryConditions()
                 }
                 else -> error("Invalid move")
             }
         }
     }
 }
+//                    return BoardRun(turn.other, newPlaces)
+//                }
+//                this[from]?.canMove(this, from, to) ?: false -> {
+//                    val newPlaces = places.mapValues { (square, piece) ->
+//                        when (square) {
+//                            from -> null // Remove piece from current position
+//                            to -> this[from] // Move piece to new position
+//                            else -> piece // Keep other pieces unchanged
+//                        }
+//                    }
+//                    return BoardRun(turn.other, newPlaces)
+//                }
+//                else -> error("Invalid move")
+//            }
+//        }
+//    }
+//}
+
+fun BoardRun.checkVictoryConditions(): Board {
+    val opponent = turn.other
+    val opponentPieces = places.values.filter { it?.player == opponent }
+    if (opponentPieces.isEmpty()) {
+        return BoardWin(turn, places)
+    }
+    val opponentHasMoves = places.any { (square, piece) ->
+        piece?.player == opponent && Square.values.any { piece.canMove(this, square, it) || piece.canCapture(this, square, it) }
+    }
+    return if (opponentHasMoves) this else BoardWin(turn, places)
+}
+
 
 fun getCapturedSquare(from: Square, to: Square): Square? {
     val deltaRow = (from.row.index - to.row.index).absoluteValue
