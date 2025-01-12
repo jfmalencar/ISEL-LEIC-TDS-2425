@@ -15,7 +15,7 @@ const val GRID_SIDE = CELL_SIDE * BOARD_DIM
 
 
 @Composable
-fun Grid(board: Board?, sidePlayer: Player? = Player.WHITE, selectedSquare: Square? = null, onClickCell: (Square) -> Unit) {
+fun Grid(board: Board?, sidePlayer: Player? = Player.WHITE, selectedSquare: Square? = null, isTarget: (Square) -> Boolean = {false}, onClickCell: (Square) -> Unit) {
     Column(
         Modifier.size(GRID_SIDE.dp).background(Color.Black),
         verticalArrangement = Arrangement.SpaceBetween
@@ -32,13 +32,14 @@ fun Grid(board: Board?, sidePlayer: Player? = Player.WHITE, selectedSquare: Squa
                         Column(col)
                     )
                     val piece = board?.let { it.places[square] }
-                    Piece(
+                    Square(
                         piece,
                         Modifier.size(CELL_SIDE.dp).background(
                             if (square.black) Color.DarkGray
                             else Color.LightGray
                         ),
                         selectedSquare = if (selectedSquare == square) selectedSquare else null,
+                        isTarget = isTarget(square),
                         onClick = { onClickCell(square) }
                     )
                 }

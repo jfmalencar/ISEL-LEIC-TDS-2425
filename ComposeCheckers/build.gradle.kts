@@ -21,6 +21,9 @@ dependencies {
     // (in a separate module for demo project and in testMain).
     // With compose.desktop.common you will also lose @Preview functionality
     implementation(compose.desktop.currentOs)
+    implementation("org.apache.logging.log4j:log4j-slf4j-impl:2.23.1")
+    implementation("org.mongodb:mongodb-driver-kotlin-sync:5.2.0")
+    testImplementation(kotlin("test"))
 }
 
 compose.desktop {

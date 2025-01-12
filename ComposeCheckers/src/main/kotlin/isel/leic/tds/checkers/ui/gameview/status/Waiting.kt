@@ -1,4 +1,4 @@
-package isel.leic.tds.checkers.ui.gameview
+package isel.leic.tds.checkers.ui.gameview.status
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -9,7 +9,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.dp
 import isel.leic.tds.checkers.ui.gameview.board.GRID_SIDE
-import isel.leic.tds.checkers.ui.gameview.status.STATUS_BAR_SIZE
 
 @Composable
 fun Waiting() = CircularProgressIndicator(

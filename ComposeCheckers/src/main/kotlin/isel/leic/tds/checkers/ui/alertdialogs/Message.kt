@@ -1,10 +1,10 @@
 package isel.leic.tds.checkers.ui.alertdialogs
 
-/*
+
 import androidx.compose.material.*
-import isel.leic.tds.ttt.model.Name
+import isel.leic.tds.checkers.model.Name
 import androidx.compose.runtime.*
-import isel.leic.tds.ttt.view_model.Action
+import isel.leic.tds.checkers.view_model.Action
 
 
 @Composable
@@ -17,4 +17,3 @@ fun Message(text: String, onOk: () -> Unit) = AlertDialog(
     },
     text = { Text(text) },
 )
- */

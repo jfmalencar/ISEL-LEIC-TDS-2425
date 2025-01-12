@@ -4,11 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Added TODO notes for next fase of development">
+    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Major Update.&#10;Added Compose module.&#10;Added Compose UI files.&#10;Added Compose ViewModel.">
       <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/kotlinc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/kotlinc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/Main.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/Main.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/alertdialogs/Message.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/alertdialogs/Message.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/Waiting.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/status/Waiting.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/board/Grid.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/board/Grid.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/board/Piece.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/board/Square.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/view_model/CheckersViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/view_model/CheckersViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/storage/Storage.puml" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/storage/Storage.puml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -115,84 +123,88 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;DefaultPlantUmlFileTemplate&quot;: &quot;UML Class&quot;,
-    &quot;Gradle.Build CheckersTerminal.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Build ComposeCheckers.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Checkers [build].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Checkers [init].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.ColumnLetterKt.ColumnLetterLinePreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.ColumnLetterKt.ColumnLetterPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.RowNumberKt.BlackPlayerRowNumberColumnPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.RowNumberKt.RowNumberColumnPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.RowNumberKt.RowNumberPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.board.ColumnLetterKt.ColumnLetterLinePreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.board.ColumnLetterKt.ColumnLetterPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.board.PieceKt.PieceViewTest.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.board.PlayerKt.PlayerViewTest.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.boardview.TurnPlayerKt.PlayerViewTest.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.GridKt.BlackPlayerGridPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.GridKt.WhitePlayerGridPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.boardview.ColumnLetterKt.ColumnLetterLinePreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.boardview.GridKt.BlackPlayerGridPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.boardview.GridKt.WhitePlayerGridPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.boardview.PieceKt.PieceViewTest.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.boardview.PlayerKt.PlayerViewTest.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.boardview.RowNumberKt.BlackPlayerRowNumberColumnPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.boardview.RowNumberKt.EmptyRowNumberColumnPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.boardview.RowNumberKt.RowNumberPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.boardview.RowNumberKt.WhitePlayerRowNumberColumnPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.boardview.StatusBarKt.StatusBarPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.boardview.status.TurnPlayerKt.TurnViewTest.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.gameview.alertdialogs.ScoreViewKt.ScoreViewContentPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.gameview.alertdialogs.ScoreViewKt.ScoreViewPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.gameview.board.GridKt.WhitePlayerGridPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.gameview.rowcolumn.ColumnLetterKt.ColumnLetterLinePreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.gameview.rowcolumn.ColumnLetterKt.ColumnLetterPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.gameview.rowcolumn.RowNumberKt.RowNumberPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.gameview.rowcolumn.RowNumberKt.WhitePlayerRowNumberColumnPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.gameview.status.SidePlayerKt.PlayerViewTest.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.gameview.status.StatusBarKt.StatusBarPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.checkers.ui.gameview.status.TurnPlayerKt.TurnViewTest.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.ttt.ui.GridKt.BlackPlayerGridPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.ttt.ui.GridKt.GridPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.ttt.ui.GridKt.WhitePlayerGridPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.ttt.ui.PieceKt.PieceViewTest.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.ttt.ui.PieceKt.PlayerViewTest.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.ttt.ui.PlayerKt.PlayerViewTest.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Preview: isel.leic.tds.ttt.ui.StatusBarKt.StatusBarPreview.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestBoard.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestColumn.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestDiagonal.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestDiagonal.test diagonal print.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestDiagonal.test diagonal size.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestDiagonal.test diagonal squares.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestPawn.test canMove.executor&quot;: &quot;Run&quot;,
-    &quot;JAR Application.tds1.jar.executor&quot;: &quot;Run&quot;,
-    &quot;Kotlin.Main Compose.executor&quot;: &quot;Run&quot;,
-    &quot;Kotlin.MainKt (1).executor&quot;: &quot;Run&quot;,
-    &quot;Kotlin.MainKt.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;com.codeium.enabled&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/ISEL/3_Semestre/TDS/Pratica/Trabalhos/Checkers/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/boardview&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settingsdialog.project.gradle&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultPlantUmlFileTemplate": "UML Class",
+    "Gradle.Build CheckersTerminal.executor": "Run",
+    "Gradle.Build ComposeCheckers.executor": "Run",
+    "Gradle.Checkers [build].executor": "Run",
+    "Gradle.Checkers [init].executor": "Run",
+    "Gradle.Download Sources.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.ColumnLetterKt.ColumnLetterLinePreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.ColumnLetterKt.ColumnLetterPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.RowNumberKt.BlackPlayerRowNumberColumnPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.RowNumberKt.RowNumberColumnPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.RowNumberKt.RowNumberPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.board.ColumnLetterKt.ColumnLetterLinePreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.board.ColumnLetterKt.ColumnLetterPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.board.PieceKt.PieceViewTest.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.board.PlayerKt.PlayerViewTest.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.isel.leic.tds.checkers.ui.boardview.TurnPlayerKt.PlayerViewTest.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.GridKt.BlackPlayerGridPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.GridKt.WhitePlayerGridPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.boardview.ColumnLetterKt.ColumnLetterLinePreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.boardview.GridKt.BlackPlayerGridPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.boardview.GridKt.WhitePlayerGridPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.boardview.PieceKt.PieceViewTest.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.boardview.PlayerKt.PlayerViewTest.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.boardview.RowNumberKt.BlackPlayerRowNumberColumnPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.boardview.RowNumberKt.EmptyRowNumberColumnPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.boardview.RowNumberKt.RowNumberPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.boardview.RowNumberKt.WhitePlayerRowNumberColumnPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.boardview.StatusBarKt.StatusBarPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.boardview.status.TurnPlayerKt.TurnViewTest.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.gameview.alertdialogs.ScoreViewKt.ScoreViewContentPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.gameview.alertdialogs.ScoreViewKt.ScoreViewPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.gameview.board.GridKt.BlackPlayerGridPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.gameview.board.GridKt.WhitePlayerGridPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.gameview.board.SquareKt.SquareViewTest.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.gameview.rowcolumn.ColumnLetterKt.ColumnLetterLinePreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.gameview.rowcolumn.ColumnLetterKt.ColumnLetterPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.gameview.rowcolumn.RowNumberKt.RowNumberPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.gameview.rowcolumn.RowNumberKt.WhitePlayerRowNumberColumnPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.gameview.status.SidePlayerKt.PlayerViewTest.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.gameview.status.StatusBarKt.StatusBarPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.checkers.ui.gameview.status.TurnPlayerKt.TurnViewTest.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.ttt.ui.GridKt.BlackPlayerGridPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.ttt.ui.GridKt.GridPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.ttt.ui.GridKt.WhitePlayerGridPreview.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.ttt.ui.PieceKt.PieceViewTest.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.ttt.ui.PieceKt.PlayerViewTest.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.ttt.ui.PlayerKt.PlayerViewTest.executor": "Run",
+    "Gradle.Preview: isel.leic.tds.ttt.ui.StatusBarKt.StatusBarPreview.executor": "Run",
+    "Gradle.TestBoard (1).executor": "Run",
+    "Gradle.TestBoard.executor": "Run",
+    "Gradle.TestColumn.executor": "Run",
+    "Gradle.TestDiagonal.executor": "Run",
+    "Gradle.TestDiagonal.test diagonal print.executor": "Run",
+    "Gradle.TestDiagonal.test diagonal size.executor": "Run",
+    "Gradle.TestDiagonal.test diagonal squares.executor": "Run",
+    "Gradle.TestPawn.test canMove.executor": "Run",
+    "JAR Application.tds1.jar.executor": "Run",
+    "Kotlin.Main Compose.executor": "Run",
+    "Kotlin.MainKt (1).executor": "Run",
+    "Kotlin.MainKt.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "com.codeium.enabled": "true",
+    "git-widget-placeholder": "master",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/ISEL/3_Semestre/TDS/Pratica/Trabalhos/Checkers/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/boardview",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\ISEL\3_Semestre\TDS\Pratica\Trabalhos\Checkers\ComposeCheckers\src\main\kotlin\isel\leic\tds\checkers\ui\boardview" />
@@ -202,21 +214,21 @@
       <recent name="C:\ISEL\3_Semestre\TDS\Pratica\Trabalhos\Checkers\ComposeCheckers\src\main\kotlin" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\ISEL\3_Semestre\TDS\Pratica\Trabalhos\Checkers\ComposeCheckers\src\main\kotlin\isel\leic\tds\checkers\ui\gameview\status" />
       <recent name="C:\ISEL\3_Semestre\TDS\Pratica\Trabalhos\Checkers\ComposeCheckers\src\main\kotlin\isel\leic\tds\checkers\ui\alertdialogs" />
       <recent name="C:\ISEL\3_Semestre\TDS\Pratica\Trabalhos\Checkers\ComposeCheckers\src\main\kotlin\isel\leic\tds\checkers" />
       <recent name="C:\ISEL\3_Semestre\TDS\Pratica\Trabalhos\Checkers\ComposeCheckers\src\main\kotlin\isel\leic\tds\checkers\ui\gameview" />
       <recent name="C:\ISEL\3_Semestre\TDS\Pratica\Trabalhos\Checkers\ComposeCheckers\src\main\kotlin\isel\leic\tds\checkers\ui\gameview\alertdialogs" />
-      <recent name="C:\ISEL\3_Semestre\TDS\Pratica\Trabalhos\Checkers\ComposeCheckers\src\main\kotlin\isel\leic\tds\checkers\ui\boardview\board" />
     </key>
     <key name="CopyKotlinDeclarationDialog.RECENTS_KEY">
       <recent name="" />
     </key>
   </component>
   <component name="RunManager" selected="Kotlin.Main Compose">
-    <configuration name="TestBoard" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="TestBoard (1)" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$/CheckersTerminal" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/ComposeCheckers" />
         <option name="externalSystemIdString" value="GRADLE" />
         <option name="scriptParameters" value="" />
         <option name="taskDescriptions">
@@ -319,7 +331,7 @@
     </configuration>
     <list>
       <item itemvalue="Gradle.desktop" />
-      <item itemvalue="Gradle.TestBoard" />
+      <item itemvalue="Gradle.TestBoard (1)" />
       <item itemvalue="Gradle.TestDiagonal.test diagonal print" />
       <item itemvalue="Gradle.TestDiagonal.test diagonal squares" />
       <item itemvalue="Gradle.TestDiagonal" />
@@ -328,10 +340,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="Kotlin.Main Compose" />
+        <item itemvalue="Gradle.TestBoard (1)" />
         <item itemvalue="Gradle.TestDiagonal.test diagonal squares" />
         <item itemvalue="Gradle.TestDiagonal.test diagonal print" />
         <item itemvalue="Gradle.TestDiagonal" />
-        <item itemvalue="Gradle.TestBoard" />
       </list>
     </recent_temporary>
   </component>
@@ -409,6 +421,11 @@
       <workItem from="1735308137280" duration="606000" />
       <workItem from="1735405947021" duration="880000" />
       <workItem from="1735407012161" duration="2374000" />
+      <workItem from="1736332504932" duration="1113000" />
+      <workItem from="1736345629279" duration="1246000" />
+      <workItem from="1736418995091" duration="12626000" />
+      <workItem from="1736598114397" duration="2768000" />
+      <workItem from="1736716378406" duration="4845000" />
     </task>
     <task id="LOCAL-00001" summary="Repository refactor">
       <option name="closed" value="true" />
@@ -546,7 +563,15 @@
       <option name="project" value="LOCAL" />
       <updated>1731368019901</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="Major Update.&#10;Added Compose module.&#10;Added Compose UI files.&#10;Added Compose ViewModel.">
+      <option name="closed" value="true" />
+      <created>1736332705026</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1736332705026</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -580,6 +605,7 @@
     <MESSAGE value="New Diagonal class.&#10;Update on UML files.&#10;Update on Piece movement funtions to use diagonals." />
     <MESSAGE value="Removed unused code." />
     <MESSAGE value="Added TODO notes for next fase of development" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added TODO notes for next fase of development" />
+    <MESSAGE value="Major Update.&#10;Added Compose module.&#10;Added Compose UI files.&#10;Added Compose ViewModel." />
+    <option name="LAST_COMMIT_MESSAGE" value="Major Update.&#10;Added Compose module.&#10;Added Compose UI files.&#10;Added Compose ViewModel." />
   </component>
 </project>

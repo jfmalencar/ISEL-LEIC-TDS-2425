@@ -10,6 +10,8 @@ sealed class Piece {
     abstract val player: Player
     abstract fun canMove(places: Places, from: Square, to: Square): Boolean
     abstract fun canCapture(places: Places, from: Square, to: Square): Boolean
+    abstract fun possibleCaptures(places: Places, from: Square): List<Square>
+    abstract fun possibleMoves(places: Places, from: Square): List<Square>
     abstract fun hasCaptures(places: Places, from: Square): Boolean
     abstract fun hasMoves(places: Places, from: Square): Boolean
 
@@ -97,7 +99,7 @@ class Pawn(override val player: Player) : Piece() {
         return false
     }
 
-    override fun hasCaptures(places: Places, from: Square): Boolean {
+    override fun possibleCaptures(places: Places, from: Square): List<Square> {
         val diagonal = Diagonal(from)
         val fowardDiagonalSquares = when (this.player) {
             Player.WHITE ->
@@ -106,11 +108,13 @@ class Pawn(override val player: Player) : Piece() {
             Player.BLACK ->
                 (diagonal.leftBottom + diagonal.rightBottom)
         }
-        val possibleCaptures = fowardDiagonalSquares.filter { canCapture(places, from, it) }
-        return possibleCaptures.isNotEmpty()
+        return fowardDiagonalSquares.filter { canCapture(places, from, it) }
     }
 
-    override fun hasMoves(places: Places, from: Square): Boolean {
+    override fun hasCaptures(places: Places, from: Square) =
+        possibleCaptures(places, from).isNotEmpty()
+
+    override fun possibleMoves(places: Places, from: Square): List<Square> {
         val diagonal = Diagonal(from)
         val fowardDiagonalSquares = when (this.player) {
             Player.WHITE ->
@@ -119,9 +123,10 @@ class Pawn(override val player: Player) : Piece() {
             Player.BLACK ->
                 (diagonal.leftBottom + diagonal.rightBottom)
         }
-        val possibleMoves = fowardDiagonalSquares.filter { canMove(places, from, it) }
-        return possibleMoves.isNotEmpty()
+        return fowardDiagonalSquares.filter { canMove(places, from, it) }
     }
+    override fun hasMoves(places: Places, from: Square): Boolean =
+        possibleMoves(places, from).isNotEmpty()
 }
 
 class Queen(override val player: Player) : Piece() {
@@ -154,17 +159,31 @@ class Queen(override val player: Player) : Piece() {
         return true
     }
 
-    override fun hasCaptures(places: Places, from: Square): Boolean {
+    override fun possibleCaptures(places: Places, from: Square): List<Square> {
         val diagonal = Diagonal(from)
         val allSquaresInDiagonal = (diagonal.leftTop + diagonal.rightTop + diagonal.leftBottom + diagonal.rightBottom)
-        val possibleCaptures = allSquaresInDiagonal.filter { canCapture(places, from, it) }
-        return possibleCaptures.isNotEmpty()
+        return allSquaresInDiagonal.filter { canCapture(places, from, it) }
     }
 
-    override fun hasMoves(places: Places, from: Square): Boolean {
+    override fun hasCaptures(places: Places, from: Square): Boolean =
+        possibleCaptures(places, from).isNotEmpty()
+
+    override fun possibleMoves(places: Places, from: Square): List<Square> {
         val diagonal = Diagonal(from)
         val allSquaresInDiagonal = (diagonal.leftTop + diagonal.rightTop + diagonal.leftBottom + diagonal.rightBottom)
-        val possibleMoves = allSquaresInDiagonal.filter { canMove(places, from, it) }
-        return possibleMoves.isNotEmpty()
+        return allSquaresInDiagonal.filter { canMove(places, from, it) }
     }
+
+    override fun hasMoves(places: Places, from: Square): Boolean =
+        possibleMoves(places, from).isNotEmpty()
+}
+
+
+fun Piece.possibleTargets(places: Places, from: Square): Set<Square> {
+    if (this.player.hasCaptures(places)) {
+        return this.possibleCaptures(places, from).toSet()
+    } else if (this.player.hasMoves(places)) {
+        return this.possibleMoves(places, from).toSet()
+    }
+    throw IllegalStateException("Player has no moves or captures")
 }

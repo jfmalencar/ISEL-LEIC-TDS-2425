@@ -26,4 +26,39 @@ interface Serializer<D> {
 }
 Serializer <-- TextFileStorage :serializer
 
+
+
+interface Closeable
+
+class MongoDriver {
+    - db: MongoDatabase
+    + constructor(dbName: String)
+    + MongoDriver(dbName=null)
+    + close()
+    + getCollection<T>(name): Collection<T>
+    + getAllCollections(): List<Collection<T>>
+}
+
+note top of MongoDriver
+Use environment variable
+MONGO_CONNECTION
+end note
+
+MongoDriver ..|> Closeable
+MongoDriver ..> Collection : «<<returns>>»
+
+class Collection<T> {
+    + getAllDocuments(): List<T>
+    + getDocument(id: K): T?
+    + insertDocument(doc: T): Boolean
+    + replaceDocument(id: K, doc: T): Boolean
+    + deleteDocument(id: K): Boolean
+    + deleteAllDocuments(): Boolean
+}
+
+note top of Collection
+Represents a collection
+of type T documents.
+end note
+
 @enduml

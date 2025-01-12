@@ -33,16 +33,29 @@ class CheckersViewModel(private val scope: CoroutineScope) {
         private set
 
     fun clickSquare(pos: Square) {
-        val square = selectedSquare
+        if (!isSideTurn) return
+        var square = selectedSquare
         val board = board
+        if (board?.places?.get(pos)?.player == sidePlayer) {
+            selectedSquare = pos
+            calculateTargets(pos)
+            square = null
+        }
+        square?.let {
+            play(it, pos)
+            targets = null
+        }
+
+        /*
         if (square == null) {
-            if (board?.let { it.places.keys.contains(pos) } ?: false) selectedSquare = pos    // TODO: Playable?
+            if (board?.places?.get(pos)?.player == sidePlayer) selectedSquare = pos    // TODO: Playable?
         }
         else {
-            if (board?.let { it.places.keys.contains(pos) } ?: false) selectedSquare = pos
+            if (board?.places?.get(pos)?.player == sidePlayer) selectedSquare = pos
             else
             play(square, pos)
         }
+        */
     }
 
     private fun play(from: Square, to: Square) = oper { play(from, to) }
@@ -121,6 +134,7 @@ class CheckersViewModel(private val scope: CoroutineScope) {
 
     private fun waitForOtherSide() {
         if (isSideTurn) return
+        if (!autoRefresh) return
         waitingJob = scope.launch {
             while (true) {
                 delay(3000)
@@ -133,4 +147,34 @@ class CheckersViewModel(private val scope: CoroutineScope) {
             waitingJob = null
         }
     }
+
+    var autoRefresh by mutableStateOf(true)
+
+    fun toggleAutoRefresh(newStatus: Boolean) {
+        autoRefresh = newStatus
+        if (newStatus) waitForOtherSide()
+        else cancelWaiting()
+    }
+
+    var showTargets by mutableStateOf(true)
+
+    fun toggleShowTargets(newStatus: Boolean) {
+        showTargets = newStatus
+    }
+
+    private var targets by mutableStateOf(null as Set<Square>?)
+
+    fun isTarget(square: Square): Boolean {
+        if (!showTargets) return false
+        val board = board ?: return false
+        val selectedSquare = selectedSquare ?: return false
+        return targets?.contains(square) ?: false
+    }
+
+    private fun calculateTargets(square: Square) {
+        val board = board ?: return
+        val selectedSquare = selectedSquare ?: return
+        targets = board.places[selectedSquare]?.possibleTargets(board.places, selectedSquare)
+    }
+
 }
