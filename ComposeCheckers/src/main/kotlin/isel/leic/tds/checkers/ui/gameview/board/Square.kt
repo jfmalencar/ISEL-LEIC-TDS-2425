@@ -24,7 +24,6 @@ fun Square(
     isTarget: Boolean = false,
     onClick: (() -> Unit)? = null
 ) {
-    // TODO(): Fix the clickable modifier
     val mod = onClick?.let { modifier.clickable(onClick = it) } ?: modifier
     Box(mod) {
         piece?.let {
@@ -38,7 +37,7 @@ fun Square(
                     else "$file.png"
                 ),
                 contentDescription = file,
-                modifier = selectedSquare?.let { mod.border(2.dp, Color.Red) } ?: mod
+                modifier = selectedSquare?.let { mod.border(3.dp, Color.Red) } ?: mod
             )
         }
         if (isTarget) {

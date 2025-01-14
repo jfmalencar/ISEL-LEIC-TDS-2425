@@ -4,13 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Major Update.&#10;Added Show Targets.&#10;Added Auto-refresh.&#10;Added MongoDB Storage files.">
+    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Major Update.&#10;Added MongoDB Storage usage.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/Main.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/Main.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/alertdialogs/ScoreView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/alertdialogs/ScoreView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/alertdialogs/StartGameNameEdit.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/alertdialogs/StartGameNameEdit.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/status/StatusBar.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/status/StatusBar.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/status/Waiting.kt" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/view_model/CheckersViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/view_model/CheckersViewModel.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -405,7 +400,7 @@
       <workItem from="1736418995091" duration="12626000" />
       <workItem from="1736598114397" duration="2768000" />
       <workItem from="1736716378406" duration="4939000" />
-      <workItem from="1736848766505" duration="8933000" />
+      <workItem from="1736848766505" duration="10476000" />
     </task>
     <task id="LOCAL-00001" summary="Repository refactor">
       <option name="closed" value="true" />
@@ -559,7 +554,15 @@
       <option name="project" value="LOCAL" />
       <updated>1736722275914</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="Major Update.&#10;Added MongoDB Storage usage.">
+      <option name="closed" value="true" />
+      <created>1736870639240</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1736870639240</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -595,6 +598,7 @@
     <MESSAGE value="Added TODO notes for next fase of development" />
     <MESSAGE value="Major Update.&#10;Added Compose module.&#10;Added Compose UI files.&#10;Added Compose ViewModel." />
     <MESSAGE value="Major Update.&#10;Added Show Targets.&#10;Added Auto-refresh.&#10;Added MongoDB Storage files." />
-    <option name="LAST_COMMIT_MESSAGE" value="Major Update.&#10;Added Show Targets.&#10;Added Auto-refresh.&#10;Added MongoDB Storage files." />
+    <MESSAGE value="Major Update.&#10;Added MongoDB Storage usage." />
+    <option name="LAST_COMMIT_MESSAGE" value="Major Update.&#10;Added MongoDB Storage usage." />
   </component>
 </project>

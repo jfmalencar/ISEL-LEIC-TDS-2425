@@ -26,7 +26,7 @@ fun Grid(board: Board?, sidePlayer: Player? = Player.WHITE, selectedSquare: Squa
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 repeat(BOARD_DIM) { col ->
-                    val row = if (sidePlayer == Player.WHITE) row else BOARD_DIM - row - 1
+                    val row = if (sidePlayer == Player.BLACK) BOARD_DIM - row - 1 else row
                     val square = Square(
                         Row(row),
                         Column(col)

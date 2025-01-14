@@ -44,11 +44,11 @@ class CheckersViewModel(private val scope: CoroutineScope) {
         val board = board
         if (board?.places?.get(pos)?.player == sidePlayer) {
             selectedSquare = pos
-            calculateTargets(pos)
+            calculateTargets()
             square = null
         }
         square?.let {
-            if(!pos.black) selectedSquare = null
+            if(targets?.contains(pos) == false) selectedSquare = null
             else play(it, pos)
             targets = null
         }
@@ -163,12 +163,12 @@ class CheckersViewModel(private val scope: CoroutineScope) {
 
     fun isTarget(square: Square): Boolean {
         if (!showTargets) return false
-        val board = board ?: return false
-        val selectedSquare = selectedSquare ?: return false
+        board ?: return false
+        selectedSquare ?: return false
         return targets?.contains(square) ?: false
     }
 
-    private fun calculateTargets(square: Square) {
+    private fun calculateTargets() {
         val board = board ?: return
         val selectedSquare = selectedSquare ?: return
         targets = board.places[selectedSquare]?.possibleTargets(board.places, selectedSquare)

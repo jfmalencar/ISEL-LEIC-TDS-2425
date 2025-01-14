@@ -8,6 +8,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.window.*
 import isel.leic.tds.checkers.ui.alertdialogs.Message
@@ -23,17 +25,17 @@ import isel.leic.tds.checkers.view_model.*
 @Composable
 fun FrameWindowScope.CheckersMenuBar(vm: CheckersViewModel, onExit: () -> Unit) = MenuBar{
     Menu("Game") {
-        // TODO(): Replace with Project actions
         Item("Start", onClick = vm::startClash)
         Item("Refresh", enabled = vm.hasClash, onClick = vm::refresh)
         Separator()
+        Item("New board", enabled = vm.isSideTurn, onClick = vm::newBoard)
         Item("Score", enabled = vm.hasClash, onClick = vm::enableScore)
         Separator()
         Item("Exit", onClick = onExit)
     }
     Menu("Options") {
-        CheckboxItem("Auto-refresh", checked = vm.autoRefresh, onCheckedChange = vm::toggleAutoRefresh)
         CheckboxItem("Show Targets", checked = vm.showTargets, onCheckedChange = vm::toggleShowTargets)
+        CheckboxItem("Auto-refresh", checked = vm.autoRefresh, onCheckedChange = vm::toggleAutoRefresh)
     }
 }
 
@@ -43,7 +45,7 @@ private fun FrameWindowScope.TTTApp(vm: CheckersViewModel, onExit: ()->Unit) {
     MaterialTheme{
         if (vm.showScore)
             ScoreView(vm.score, onClose = vm::disableScore)
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.background(Color(0xffbf8424))) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.background(Color(0xffb5641c))) {
             ColumnLetterLine(vm.columns)
             Row {
                 RowNumberColumn(vm.rows, sidePlayer = vm.sidePlayer)
@@ -68,7 +70,8 @@ fun main() {
             onCloseRequest = onExit,
             title = "TDS Checkers",
             state = rememberWindowState(size = DpSize.Unspecified),
-            resizable = false
+            resizable = false,
+            icon = painterResource("logotype.png")
         ) {
             TTTApp(vm, onExit = onExit)
         }
