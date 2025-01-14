@@ -41,12 +41,12 @@ class Pawn {
 
 }
 
-class King {
+class Queen {
 
 }
 
 Piece <|-- Pawn
-Piece <|-- King
+Piece <|-- Queen
 Piece -> Player :player
 
 abstract class Board <<sealed>>
