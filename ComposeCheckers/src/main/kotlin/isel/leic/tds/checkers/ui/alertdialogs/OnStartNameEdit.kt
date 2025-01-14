@@ -1,13 +1,11 @@
 package isel.leic.tds.checkers.ui.alertdialogs
 
-
 import androidx.compose.material.*
 import androidx.compose.runtime.*
 import isel.leic.tds.checkers.model.Name
 
-
 @Composable
-fun onStartNameEdit(
+fun OnStartNameEdit(
     onCancel: () -> Unit,
     onAction: (Name) -> Unit
 ) {
@@ -32,7 +30,7 @@ fun onStartNameEdit(
             )
         },
         title = {
-            Text("Game Name", style = MaterialTheme.typography.h6)
+            Text("New Game", style = MaterialTheme.typography.h6)
         }
     )
 }

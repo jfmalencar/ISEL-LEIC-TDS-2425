@@ -8,12 +8,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.window.*
 import isel.leic.tds.checkers.ui.alertdialogs.Message
-import isel.leic.tds.checkers.ui.alertdialogs.onStartNameEdit
+import isel.leic.tds.checkers.ui.alertdialogs.OnStartNameEdit
 import isel.leic.tds.checkers.ui.alertdialogs.ScoreView
 import isel.leic.tds.checkers.ui.gameview.board.Grid
 import isel.leic.tds.checkers.ui.gameview.rowcolumn.ColumnLetterLine
@@ -28,7 +27,7 @@ fun FrameWindowScope.CheckersMenuBar(vm: CheckersViewModel, onExit: () -> Unit) 
         Item("Start", onClick = vm::startClash)
         Item("Refresh", enabled = vm.hasClash, onClick = vm::refresh)
         Separator()
-        Item("New board", enabled = vm.isSideTurn, onClick = vm::newBoard)
+        Item("New Board", enabled = vm.isSideTurn, onClick = vm::newBoard)
         Item("Score", enabled = vm.hasClash, onClick = vm::enableScore)
         Separator()
         Item("Exit", onClick = onExit)
@@ -55,7 +54,7 @@ private fun FrameWindowScope.TTTApp(vm: CheckersViewModel, onExit: ()->Unit) {
             StatusBar(vm.gameName, vm.board, vm.sidePlayer, vm::isWaiting)
         }
         vm.startAction?.let {
-            onStartNameEdit(onCancel = vm::cancelAction, onAction = vm::performAction)
+            OnStartNameEdit(onCancel = vm::cancelAction, onAction = vm::performAction)
         }
         vm.message?.let { Message(it, onOk = vm::hideMessage) }
     }

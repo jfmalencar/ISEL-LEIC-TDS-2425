@@ -10,9 +10,7 @@ import androidx.compose.ui.unit.dp
 import isel.leic.tds.checkers.model.*
 
 const val CELL_SIDE = PIECE_SIZE
-
 const val GRID_SIDE = CELL_SIDE * BOARD_DIM
-
 
 @Composable
 fun Grid(board: Board?, sidePlayer: Player? = Player.WHITE, selectedSquare: Square? = null, isTarget: (Square) -> Boolean = {false}, onClickCell: (Square) -> Unit) {
@@ -26,9 +24,9 @@ fun Grid(board: Board?, sidePlayer: Player? = Player.WHITE, selectedSquare: Squa
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 repeat(BOARD_DIM) { col ->
-                    val row = if (sidePlayer == Player.BLACK) BOARD_DIM - row - 1 else row
+                    val adjustedRow = if (sidePlayer == Player.BLACK) BOARD_DIM - row - 1 else row
                     val square = Square(
-                        Row(row),
+                        Row(adjustedRow),
                         Column(col)
                     )
                     val piece = board?.let { it.places[square] }
@@ -38,7 +36,7 @@ fun Grid(board: Board?, sidePlayer: Player? = Player.WHITE, selectedSquare: Squa
                             if (square.black) Color.DarkGray
                             else Color.LightGray
                         ),
-                        selectedSquare = if (selectedSquare == square) selectedSquare else null,
+                        selectedSquare = selectedSquare == square,
                         isTarget = isTarget(square),
                         onClick = { onClickCell(square) }
                     )

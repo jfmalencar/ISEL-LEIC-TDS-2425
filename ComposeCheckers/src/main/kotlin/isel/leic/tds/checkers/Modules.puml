@@ -5,39 +5,58 @@ skinparam componentStyle rectangle
 [Main]
 
 package ui {
-  [Input]
-  [Commands] ..> [Output]
+  [TextBox]
+  package alertdialogs {
+      [Message]
+      [ScoreView]
+      [OnStartNameEdit]
+  }
+  package gameview {
+    package board {
+        [Grid]
+        [Square]
+    }
+    package rowcolumn {
+        [ColumnLetter]
+        [RowNumber]
+    }
+    package status {
+        [SidePlayer]
+        [StatusBar]
+        [TurnPlayer]
+    }
+  }
 }
+
+
 
 package model {
-  [Clash] ..> [Game]
-  [Clash] ..> [Storage]
-
-  [Game] ..> [Board]
-  [Board] ..> [Piece]
-  [Board] ..> [Square]
-  [Piece] ..> [Player]
-  [Board] ..> [Diagonal]
-  [Diagonal] ..> [Piece]
-
-
-  [Square] ..> [Row]
-  [Square] ..> [Column]
+    [Clash]
+    [Game]
+    [Board]
+    [Piece]
+    [Square]
+    [Player]
+    [Diagonal]
+    [Row]
+    [Column]
 }
 
-
-
+package view_model {
+  [CheckersViewModel]
+}
 
 
 [Main] -[hidden]- ui
 ui -[hidden]- model
 
-[Main] --> [Input]
-[Main] --> [Commands]
-[Main] --> [Clash]
-[Commands] -> [Game]
-[Output] -up-> [Game]
-[Output] -> [Board]
+ui --> [Main]
 
+model --> view_model
 
+view_model --> [Main]
+
+note right of [Main]
+    The connection string must be set as the Environment Variable "MONGO_CONNECTION"
+end note
 @enduml

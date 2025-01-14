@@ -1,14 +1,12 @@
 package isel.leic.tds.checkers.ui.gameview.status
 
 import androidx.compose.desktop.ui.tooling.preview.Preview
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import isel.leic.tds.checkers.model.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import isel.leic.tds.checkers.ui.gameview.TextBox
 import isel.leic.tds.checkers.ui.gameview.board.GRID_SIDE
 import isel.leic.tds.checkers.ui.gameview.board.PIECE_SIZE

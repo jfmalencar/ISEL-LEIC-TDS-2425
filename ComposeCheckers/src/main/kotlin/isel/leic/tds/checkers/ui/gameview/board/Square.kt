@@ -3,12 +3,10 @@ package isel.leic.tds.checkers.ui.gameview.board
 import androidx.compose.desktop.ui.tooling.preview.Preview
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import isel.leic.tds.checkers.model.*
@@ -20,7 +18,7 @@ const val PIECE_SIZE = 50
 fun Square(
     piece: Piece?,
     modifier: Modifier = Modifier.size(PIECE_SIZE.dp),
-    selectedSquare: Square? = null,
+    selectedSquare: Boolean = false,
     isTarget: Boolean = false,
     onClick: (() -> Unit)? = null
 ) {
@@ -37,7 +35,7 @@ fun Square(
                     else "$file.png"
                 ),
                 contentDescription = file,
-                modifier = selectedSquare?.let { mod.border(3.dp, Color.Red) } ?: mod
+                modifier = if (selectedSquare) mod.border(3.dp, Color.Red) else mod
             )
         }
         if (isTarget) {
@@ -61,5 +59,7 @@ fun SquareViewTest() {
         Square(Queen(Player.WHITE), onClick = {})
         Square(Pawn(Player.BLACK), isTarget = true, onClick = {})
         Square(null, isTarget = true, onClick = {})
+        Square(Pawn(Player.WHITE), selectedSquare = true, onClick = {})
+        Square(Queen(Player.BLACK), selectedSquare = true, onClick = {})
     }
 }

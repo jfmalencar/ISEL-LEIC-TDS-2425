@@ -88,7 +88,6 @@ class Pawn(override val player: Player) : Piece() {
         require(diagonal.contains(to)) { "Destination square is not in a diagonal" }
         val diagonalSection = diagonal.getDiagonalSection(to)
 
-        // TODO() - Fix situation where diagonalSection is empty (Throw exception)?
         if (diagonalSection.isEmpty() || diagonalSection.size != 1) {
             return false
         }
