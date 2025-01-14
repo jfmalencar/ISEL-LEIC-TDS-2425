@@ -7,7 +7,7 @@ import isel.leic.tds.checkers.model.Name
 
 
 @Composable
-fun StartGameNameEdit(
+fun onStartNameEdit(
     onCancel: () -> Unit,
     onAction: (Name) -> Unit
 ) {

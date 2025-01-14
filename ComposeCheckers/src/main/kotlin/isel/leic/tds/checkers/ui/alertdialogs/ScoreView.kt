@@ -49,10 +49,6 @@ private fun ScoreViewContent(score: Score) = Row(
                 TextBox("--  ${score[it]}", mod, Modifier)
             }
         }
-        Row {
-            TextBox("DRAW", mod, Modifier)
-            TextBox("--  ${score[null]}", mod, Modifier)
-        }
     }
 
 }

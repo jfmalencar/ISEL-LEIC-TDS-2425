@@ -4,19 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Major Update.&#10;Added Compose module.&#10;Added Compose UI files.&#10;Added Compose ViewModel.">
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="7d486c23-0eb3-4b4f-a35b-2dcf38b3a0e9" name="Changes" comment="Major Update.&#10;Added Show Targets.&#10;Added Auto-refresh.&#10;Added MongoDB Storage files.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ComposeCheckers/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/build.gradle.kts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/Main.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/Main.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/model/Piece.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/alertdialogs/Message.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/alertdialogs/Message.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/Waiting.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/status/Waiting.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/board/Grid.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/board/Grid.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/board/Piece.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/board/Square.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/alertdialogs/ScoreView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/alertdialogs/ScoreView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/alertdialogs/StartGameNameEdit.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/alertdialogs/StartGameNameEdit.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/status/StatusBar.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/status/StatusBar.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/ui/gameview/status/Waiting.kt" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/view_model/CheckersViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/checkers/view_model/CheckersViewModel.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/storage/Storage.puml" beforeDir="false" afterPath="$PROJECT_DIR$/ComposeCheckers/src/main/kotlin/isel/leic/tds/storage/Storage.puml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -181,6 +176,7 @@
     "Gradle.TestDiagonal.test diagonal size.executor": "Run",
     "Gradle.TestDiagonal.test diagonal squares.executor": "Run",
     "Gradle.TestPawn.test canMove.executor": "Run",
+    "JAR Application.DesktopCheckers-windows-x64.jar.executor": "Run",
     "JAR Application.tds1.jar.executor": "Run",
     "Kotlin.Main Compose.executor": "Run",
     "Kotlin.MainKt (1).executor": "Run",
@@ -249,30 +245,6 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestDiagonal" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$/CheckersTerminal" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;TestDiagonal&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
     <configuration name="TestDiagonal.test diagonal print" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -321,7 +293,14 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
+    <configuration name="DesktopCheckers-windows-x64.jar" type="JarApplication" temporary="true">
+      <option name="JAR_PATH" value="$PROJECT_DIR$/ComposeCheckers/DesktopCheckers-windows-x64.jar" />
+      <method v="2" />
+    </configuration>
     <configuration name="Main Compose" type="JetRunConfigurationType" singleton="false" temporary="true">
+      <envs>
+        <env name="MONGO_CONNECTION" value="mongodb+srv://a51745:SVhn8PiraIOYMIPr@checkersdb.yn4kq.mongodb.net/?retryWrites=true&amp;w=majority&amp;appName=CheckersDB" />
+      </envs>
       <option name="MAIN_CLASS_NAME" value="isel.leic.tds.checkers.MainKt" />
       <module name="ComposeCheckers.main" />
       <shortenClasspath name="NONE" />
@@ -334,16 +313,16 @@
       <item itemvalue="Gradle.TestBoard (1)" />
       <item itemvalue="Gradle.TestDiagonal.test diagonal print" />
       <item itemvalue="Gradle.TestDiagonal.test diagonal squares" />
-      <item itemvalue="Gradle.TestDiagonal" />
+      <item itemvalue="JAR Application.DesktopCheckers-windows-x64.jar" />
       <item itemvalue="Kotlin.Main Compose" />
     </list>
     <recent_temporary>
       <list>
         <item itemvalue="Kotlin.Main Compose" />
+        <item itemvalue="JAR Application.DesktopCheckers-windows-x64.jar" />
         <item itemvalue="Gradle.TestBoard (1)" />
         <item itemvalue="Gradle.TestDiagonal.test diagonal squares" />
         <item itemvalue="Gradle.TestDiagonal.test diagonal print" />
-        <item itemvalue="Gradle.TestDiagonal" />
       </list>
     </recent_temporary>
   </component>
@@ -425,7 +404,8 @@
       <workItem from="1736345629279" duration="1246000" />
       <workItem from="1736418995091" duration="12626000" />
       <workItem from="1736598114397" duration="2768000" />
-      <workItem from="1736716378406" duration="4845000" />
+      <workItem from="1736716378406" duration="4939000" />
+      <workItem from="1736848766505" duration="8933000" />
     </task>
     <task id="LOCAL-00001" summary="Repository refactor">
       <option name="closed" value="true" />
@@ -571,7 +551,15 @@
       <option name="project" value="LOCAL" />
       <updated>1736332705026</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="Major Update.&#10;Added Show Targets.&#10;Added Auto-refresh.&#10;Added MongoDB Storage files.">
+      <option name="closed" value="true" />
+      <created>1736722275914</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1736722275914</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -606,6 +594,7 @@
     <MESSAGE value="Removed unused code." />
     <MESSAGE value="Added TODO notes for next fase of development" />
     <MESSAGE value="Major Update.&#10;Added Compose module.&#10;Added Compose UI files.&#10;Added Compose ViewModel." />
-    <option name="LAST_COMMIT_MESSAGE" value="Major Update.&#10;Added Compose module.&#10;Added Compose UI files.&#10;Added Compose ViewModel." />
+    <MESSAGE value="Major Update.&#10;Added Show Targets.&#10;Added Auto-refresh.&#10;Added MongoDB Storage files." />
+    <option name="LAST_COMMIT_MESSAGE" value="Major Update.&#10;Added Show Targets.&#10;Added Auto-refresh.&#10;Added MongoDB Storage files." />
   </component>
 </project>

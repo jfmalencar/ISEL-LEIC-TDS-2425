@@ -17,29 +17,35 @@ const val STATUS_BAR_SIZE = GRID_SIDE + (PIECE_SIZE * 4)/3
 
 
 @Composable
-fun StatusBar(gameName: Name?, board: Board?, you: Player?) {
+fun StatusBar(gameName: Name?, board: Board?, you: Player?, isWaiting: () -> Boolean = { false }, mod: Modifier = Modifier) {
     Row(
-        modifier = Modifier.width(STATUS_BAR_SIZE.dp).background(color = Color.LightGray),
+        modifier = mod.width(STATUS_BAR_SIZE.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        if (board == null || gameName == null) TextBox("No Game Started", Modifier.width(STATUS_BAR_SIZE.dp).height(PIECE_SIZE.dp))
+        if (board == null || gameName == null) TextBox("No Game Started", mod.width(STATUS_BAR_SIZE.dp).height(PIECE_SIZE.dp))
         else {
             TextBox(
                 "Game: $gameName",
-                Modifier.width((PIECE_SIZE.dp * 5)/2).height(PIECE_SIZE.dp),//.background(Color.Red),
+                mod.width((PIECE_SIZE.dp * 5)/2).height(PIECE_SIZE.dp),
                 textModifier = Modifier,
                 onClick = null
             )
             you?.let {
-                SidePlayer(it, Modifier)//.background(Color.Yellow))
+                SidePlayer(it, mod)
             }
-
-            val (state, player) = when(board) {
+            val (state, player) = when (board) {
                 is BoardRun -> "Turn: " to board.turn
                 is BoardWin -> "Winner: " to board.winner
             }
-            TurnPlayer(state, player, modifier = Modifier)//.background(Color.Green))
+            if (board !is BoardWin) {
+            if (isWaiting())
+                TextBox("Waiting ${you?.other ?: "..."}", mod.width(STATUS_BAR_SIZE.dp).height(PIECE_SIZE.dp))
+            else
+                TurnPlayer(state, player, modifier = mod)
+            }
+            else
+                TextBox("Winner: $player", mod.width(STATUS_BAR_SIZE.dp).height(PIECE_SIZE.dp))
         }
     }
 }

@@ -3,6 +3,8 @@ package isel.leic.tds.checkers.view_model
 import androidx.compose.runtime.*
 import isel.leic.tds.storage.TextFileStorage
 import isel.leic.tds.checkers.model.*
+import isel.leic.tds.storage.MongoDriver
+import isel.leic.tds.storage.MongoStorage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -12,10 +14,14 @@ enum class Action(){
     START
 }
 
+const val USE_MONGO_STORAGE = true
+
 class CheckersViewModel(private val scope: CoroutineScope) {
     // Model State
-    private val storage = TextFileStorage<Name, Game>("games", GameSerializer)
-    private var clash by mutableStateOf(Clash(storage))
+    private val driver = MongoDriver("Checkers")
+    private val storageMongo = MongoStorage<Name,Game>("games", driver,GameSerializer)
+    private val storageFile = TextFileStorage<Name, Game>("games", GameSerializer)
+    private var clash by mutableStateOf(Clash(if (USE_MONGO_STORAGE) storageMongo else storageFile))
 
     val board: Board? get() = (clash as? ClashRun)?.game?.board
     val score get() = (clash as ClashRun).game.score
@@ -42,20 +48,10 @@ class CheckersViewModel(private val scope: CoroutineScope) {
             square = null
         }
         square?.let {
-            play(it, pos)
+            if(!pos.black) selectedSquare = null
+            else play(it, pos)
             targets = null
         }
-
-        /*
-        if (square == null) {
-            if (board?.places?.get(pos)?.player == sidePlayer) selectedSquare = pos    // TODO: Playable?
-        }
-        else {
-            if (board?.places?.get(pos)?.player == sidePlayer) selectedSquare = pos
-            else
-            play(square, pos)
-        }
-        */
     }
 
     private fun play(from: Square, to: Square) = oper { play(from, to) }
@@ -64,6 +60,7 @@ class CheckersViewModel(private val scope: CoroutineScope) {
     fun exit() {
         cancelWaiting()
         clash.exit()
+        driver.close()
     }
 
     // View State
